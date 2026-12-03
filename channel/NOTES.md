@@ -1,1 +1,1 @@
-Neuer Bereich „Kosten & Verträge“ für die Buchhaltung: alle laufenden Kosten nach Kategorie (monatlich, vierteljährlich, halbjährlich, jährlich, einmalig), Abbuchungsplan für das ganze Jahr, Abbuchungen der nächsten 60 Tage, Kündigungsfristen, offene Punkte und Excel-Export. Freigabe je Konto im Team.
+Reinsprechen versteht gemischte Sprache: Wer Albanisch (oder eine andere Sprache) mit deutschen Baustellenwörtern mischt – L-Steine, Bagger, Erde –, wird richtig verstanden. In den Einstellungen lassen sich eigene Fachwörter des Betriebs hinterlegen.
