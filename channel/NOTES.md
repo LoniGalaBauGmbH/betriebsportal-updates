@@ -1,1 +1,1 @@
-Team-Seite als übersichtliche Liste in einer Karte
+Projekte: Umschalter zwischen Kacheln und Liste
