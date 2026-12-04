@@ -1,1 +1,1 @@
-Ruhigere Bewegung: Hinweise mit Rückgängig, Wisch-Schließen, Befehlsmenü mit Pfeiltasten, Zahlen laufen weich, Dialoge am Handy zum Wegziehen
+Neue Oberfläche: Blau auf hellem Grau, Karten mit Kopfzeile, Zeilen mit farbiger Kachel, kompakte Kennzahlen, Menü in Gruppen
