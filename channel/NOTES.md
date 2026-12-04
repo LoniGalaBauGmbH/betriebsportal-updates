@@ -1,1 +1,1 @@
-Neue Oberfläche: Blau auf hellem Grau, Karten mit Kopfzeile, Zeilen mit farbiger Kachel, kompakte Kennzahlen, Menü in Gruppen
+Feinschliff aller Seiten, Menü klappt ruhig auf, nichts springt beim Laden, lange Namen brechen sauber um, sanfter Seitenwechsel
