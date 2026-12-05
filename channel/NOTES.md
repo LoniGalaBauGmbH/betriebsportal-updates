@@ -1,1 +1,1 @@
-Projekte: Umschalter zwischen Kacheln und Liste
+Handy: Kacheln der Baustellen-Startseite wieder in voller Breite, Kennzahlen laufen nicht mehr über
