@@ -5,6 +5,7 @@
 #
 # Richtet ein: das Portal als Dienst (startet von selbst, aktualisiert sich selbst), verschlüsselten Zugang (https)
 # über Caddy mit automatischem Zertifikat, Firewall und automatische Sicherheits-Updates des Systems.
+# Updates: das Portal aktualisiert sich selbst (alle 10 Minuten geprüft), der Starter jede Nacht, Node.js wöchentlich.
 # Das Skript kann gefahrlos erneut ausgeführt werden; vorhandene Daten bleiben erhalten.
 set -euo pipefail
 
@@ -54,41 +55,79 @@ chmod 755 "$BASE/node-aktualisieren.sh"
 "$BASE/node-aktualisieren.sh"
 
 say "3/6 Betriebsportal laden"
-# Der Starter (Überwacher + Programm) holt und prüft später alle Updates selbst. Er wird hier geladen und seine Signatur geprüft.
-TMP="$(mktemp -d)"
-curl -fsSL "$STARTER/starter.json" -o "$TMP/starter.json"
-curl -fsSL "$STARTER/starter.js" -o "$TMP/starter.js"
-curl -fsSL "$CHANNEL/update.json" -o "$TMP/update.json"
-"$BASE/node/bin/node" - "$TMP" "$CHANNEL" "$BASE" <<'JS'
+# Der Starter (Überwacher + Programm) holt und prüft die Portal-Updates selbst. Den Starter selbst erneuert dieses Skript –
+# bei der Einrichtung und danach jede Nacht (betriebsportal-starter.timer). Jeder Schritt ist signaturgeprüft.
+cat > "$BASE/starter-aktualisieren.sh" <<SKRIPT
+#!/usr/bin/env bash
+# Lädt den neuesten Server-Starter, prüft Signatur und Prüfsumme und tauscht ihn aus – nur gegen eine NEUERE Version.
+# Startet das Portal danach neu und prüft, ob es antwortet; sonst zurück zum vorherigen Starter.
+set -euo pipefail
+CHANNEL="\${PORTAL_CHANNEL:-$CHANNEL}"
+FALLBACK="\${PORTAL_STARTER:-$STARTER}"
+BASE=$BASE
+TMP="\$(mktemp -d)"; trap 'rm -rf "\$TMP"' EXIT
+get() { curl -fsSL --retry 3 --retry-delay 5 --max-time 300 "\$@"; }
+# Starter: aus der neuesten Veröffentlichung, bei älteren Veröffentlichungen ohne Starter aus der Ablage
+if get "\$CHANNEL/starter.json" -o "\$TMP/starter.json" 2>/dev/null; then SRC="\$CHANNEL"; else get "\$FALLBACK/starter.json" -o "\$TMP/starter.json"; SRC="\$FALLBACK"; fi
+get "\$SRC/starter.js" -o "\$TMP/starter.js"
+get "\$CHANNEL/update.json" -o "\$TMP/update.json"
+"\$BASE/node/bin/node" "\$BASE/starter-pruefen.js" "\$TMP" "\$CHANNEL" "\$BASE" "\${1:-}" || exit \$?
+SKRIPT
+cat > "$BASE/starter-pruefen.js" <<'JS'
+// Prüft und installiert einen neuen Starter. Rückgabewert 0 = installiert oder schon aktuell.
 const fs = require('fs'), path = require('path'), zlib = require('zlib'), crypto = require('crypto'), { execFileSync } = require('child_process');
-const [tmp, channel, base] = process.argv.slice(2);
+const [tmp, channel, base, force] = process.argv.slice(2);
 const PUBKEY = '-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAyws5xZoB3KzaP/iGvCj6eyJoX0BTrYeUknfkEitCP2I=\n-----END PUBLIC KEY-----\n';
+const RE = /^\d+\.\d+\.\d+$/;
+const cmp = (a, b) => { const x = a.split('.').map(Number), y = b.split('.').map(Number); for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return x[i] - y[i]; return 0; };
 const sha = (b) => crypto.createHash('sha256').update(b).digest('hex');
-const verify = (text, sig) => crypto.verify(null, Buffer.from(text), PUBKEY, Buffer.from(String(sig), 'base64'));
+const verify = (text, sig) => { try { return crypto.verify(null, Buffer.from(text), PUBKEY, Buffer.from(String(sig), 'base64')); } catch { return false; } };
+const fail = (m) => { console.error('FEHLER: ' + m); process.exit(1); };
 // 1. Starter prüfen
 const st = JSON.parse(fs.readFileSync(path.join(tmp, 'starter.json'), 'utf8')), starter = fs.readFileSync(path.join(tmp, 'starter.js'));
-if (sha(starter) !== st.sha256 || !verify(`starter\n${st.version}\n${st.sha256}`, st.sig)) throw new Error('Die Signatur des Starters stimmt nicht');
-// 2. Aktuelles Programm-Paket prüfen (liefert die Oberfläche; neuere Versionen holt der Starter danach selbst)
+if (!RE.test(st.version || '') || sha(starter) !== st.sha256 || !verify(`starter\n${st.version}\n${st.sha256}`, st.sig)) fail('Die Signatur des Starters stimmt nicht – es wird nichts installiert');
+const app = path.join(base, 'app'), have = (() => { try { return JSON.parse(fs.readFileSync(path.join(app, 'starter.json'), 'utf8')).version; } catch { return null; } })();
+if (have && cmp(st.version, have) <= 0 && force !== '--neu') { console.log(`Starter ${have} ist aktuell.`); process.exit(0); }
+// 2. Aktuelles Programm-Paket prüfen (liefert die Oberfläche zum Starter; neuere Versionen holt der Starter danach selbst)
 const m = JSON.parse(fs.readFileSync(path.join(tmp, 'update.json'), 'utf8'));
-if (!/^[\w.-]+\.pkg$/.test(m.file)) throw new Error('Unerwarteter Dateiname im Update-Verzeichnis');
-execFileSync('curl', ['-fsSL', `${channel}/${m.file}`, '-o', path.join(tmp, m.file)], { stdio: 'inherit' });
+if (!/^[\w.-]+\.pkg$/.test(m.file || '')) fail('Unerwarteter Dateiname im Update-Verzeichnis');
+execFileSync('curl', ['-fsSL', '--retry', '3', '--max-time', '300', `${channel}/${m.file}`, '-o', path.join(tmp, m.file)], { stdio: 'inherit' });
 const buf = fs.readFileSync(path.join(tmp, m.file));
-if (sha(buf) !== m.sha256 || !verify(`${m.version}\n${m.sha256}`, m.sig)) throw new Error('Die Signatur des Programm-Pakets stimmt nicht');
+if (sha(buf) !== m.sha256 || !verify(`${m.version}\n${m.sha256}`, m.sig)) fail('Die Signatur des Programm-Pakets stimmt nicht – es wird nichts installiert');
 const j = JSON.parse(zlib.gunzipSync(buf));
-// 3. Neuen Programmordner zusammenstellen und gegen den alten tauschen
-const neu = path.join(base, 'app.neu'), app = path.join(base, 'app'), alt = path.join(base, 'app.alt');
+// 3. Neuen Programmordner zusammenstellen und gegen den alten tauschen (der alte bleibt als app.alt für die Rücknahme)
+const neu = path.join(base, 'app.neu'), alt = path.join(base, 'app.alt');
 fs.rmSync(neu, { recursive: true, force: true }); fs.mkdirSync(path.join(neu, 'public'), { recursive: true });
+// Oberfläche aus dem aktuellen Paket (Starter und Paket werden gemeinsam veröffentlicht, gehören also zusammen)
 for (const [name, b64] of Object.entries(j.files)) {
-  if (!/^public\/[\w.-]+$/.test(name)) continue;                            // nur die Oberfläche; das Programm selbst steckt im Starter
+  if (!/^public\/[\w-][\w.-]*$/.test(name)) continue;                     // nur die Oberfläche; das Programm selbst steckt im Starter
   fs.writeFileSync(path.join(neu, name), Buffer.from(b64, 'base64'));
 }
 fs.writeFileSync(path.join(neu, 'portal.js'), starter);
+fs.writeFileSync(path.join(neu, 'starter.json'), JSON.stringify({ version: st.version, installed: new Date().toISOString() }));
 fs.rmSync(alt, { recursive: true, force: true });
 if (fs.existsSync(app)) fs.renameSync(app, alt);
-fs.renameSync(neu, app); fs.rmSync(alt, { recursive: true, force: true });
-console.log(`Starter ${st.version} installiert (aktuelle Programmversion: ${m.version})`);
+fs.renameSync(neu, app);
+console.log(`Starter ${st.version} installiert (vorher: ${have || 'keiner'}, aktuelle Programmversion: ${m.version})`);
+process.exit(10); // 10 = neu installiert → Dienst neu starten
 JS
-rm -rf "$TMP"
+cat > "$BASE/starter-nachts.sh" <<'NACHT'
+#!/usr/bin/env bash
+# Nächtlicher Lauf: neuen Starter holen; wenn installiert, Portal neu starten und prüfen – sonst zurück zum vorherigen.
+set -uo pipefail
+BASE=/opt/betriebsportal
+"$BASE/starter-aktualisieren.sh"; rc=$?
+[ "$rc" = 10 ] || exit "$rc"
+systemctl restart betriebsportal
+for i in $(seq 1 60); do curl -fsS http://127.0.0.1:3000/api/setup >/dev/null 2>&1 && { echo "Portal läuft mit neuem Starter."; exit 0; }; sleep 2; done
+echo "Portal antwortet mit dem neuen Starter nicht – zurück zum vorherigen." >&2
+if [ -d "$BASE/app.alt" ]; then rm -rf "$BASE/app.kaputt"; mv "$BASE/app" "$BASE/app.kaputt" && mv "$BASE/app.alt" "$BASE/app"; systemctl restart betriebsportal; fi
+exit 1
+NACHT
+chmod 755 "$BASE/starter-aktualisieren.sh" "$BASE/starter-nachts.sh"
+set +e; "$BASE/starter-aktualisieren.sh" --neu; rc=$?; set -e
+[ "$rc" = 0 ] || [ "$rc" = 10 ] || die "Der Starter konnte nicht geladen oder geprüft werden."
+rm -rf "$BASE/app.alt"
 chown -R root:root "$BASE"; chmod -R go-w "$BASE"
 chown -R portal:portal "$VAR"; chmod 750 "$VAR"
 
@@ -141,8 +180,27 @@ Persistent=true
 [Install]
 WantedBy=timers.target
 UNIT
+cat > /etc/systemd/system/betriebsportal-starter.service <<UNIT
+[Unit]
+Description=Starter des Betriebsportals aktualisieren (signaturgeprueft)
+After=network-online.target
+[Service]
+Type=oneshot
+ExecStart=$BASE/starter-nachts.sh
+UNIT
+cat > /etc/systemd/system/betriebsportal-starter.timer <<UNIT
+[Unit]
+Description=Starter des Betriebsportals naechtlich aktualisieren
+[Timer]
+OnCalendar=*-*-* 03:00
+RandomizedDelaySec=45min
+Persistent=true
+[Install]
+WantedBy=timers.target
+UNIT
 systemctl daemon-reload
 systemctl enable --now betriebsportal-node.timer >/dev/null
+systemctl enable --now betriebsportal-starter.timer >/dev/null
 systemctl enable betriebsportal >/dev/null
 systemctl restart betriebsportal
 

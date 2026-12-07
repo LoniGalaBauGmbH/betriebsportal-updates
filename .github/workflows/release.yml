@@ -2,7 +2,8 @@
 #
 #   windows  installiert, startet und aktualisiert das Programm auf echtem Windows (.github/pruefung-windows.ps1)
 #   mac      baut die Mac-App, signiert sie und startet sie zur Probe
-#   release  läuft NUR, wenn beide Prüfungen bestanden sind, und erstellt die Veröffentlichung
+#   server   prüft den Update-Weg der Linux-Server (bisheriger Starter holt das neue Paket; neuer Starter startet)
+#   release  läuft NUR, wenn alle Prüfungen bestanden sind, und erstellt die Veröffentlichung
 #
 # Alle installierten Betriebsportale fragen die jeweils neueste Veröffentlichung ab.
 # Liegt die Datei channel/NUR-PRUEFEN vor, wird geprüft, aber nichts veröffentlicht (Probelauf).
@@ -167,12 +168,26 @@ jobs:
           if-no-files-found: ignore
           retention-days: 3
 
-  # Veröffentlichung: nur wenn Windows- und Mac-Prüfung bestanden sind.
+  # Linux-Server: Update-Weg der Kunden-Server und neuer Starter
+  server:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Auf einem Linux-Server prüfen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node .github/pruefung-server.js
+
+  # Veröffentlichung: nur wenn Windows-, Server- und Mac-Prüfung bestanden sind.
   release:
-    needs: [windows, mac]
+    needs: [windows, mac, server]
     # Windows muss bestanden sein; die Mac-Prüfung darf nicht fehlgeschlagen sein. Bekommt GitHub gerade keinen Mac
     # (Schritt abgebrochen), wird trotzdem veröffentlicht – dann ohne Mac-App; sie wird nach bestandener Prüfung nachgereicht.
-    if: ${{ always() && needs.windows.result == 'success' && needs.mac.result != 'failure' }}
+    if: ${{ always() && needs.windows.result == 'success' && needs.server.result == 'success' && needs.mac.result != 'failure' }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -207,6 +222,12 @@ jobs:
             FILES+=("$SN")
           fi
           for z in mac-out/*.zip; do [ -f "$z" ] && FILES+=("$z"); done
+          # Server-Starter (Linux): gehört zu genau dieser Version und muss echt signiert sein – die Server prüfen das erneut
+          if [ -f channel/server/starter.json ]; then
+            [ "$(jq -er .version channel/server/starter.json)" = "$V" ] || { echo "Server-Starter gehört nicht zu Version $V"; exit 1; }
+            [ "$(sha256sum channel/server/starter.js | cut -d' ' -f1)" = "$(jq -er .sha256 channel/server/starter.json)" ] || { echo "Prüfsumme des Server-Starters stimmt nicht"; exit 1; }
+            FILES+=(channel/server/starter.js channel/server/starter.json)
+          fi
           # update.json zuletzt: erst wenn alle Dateien da sind, erfahren die Installationen von der neuen Version
           if gh release view "v$V" >/dev/null 2>&1; then
             gh release upload "v$V" "channel/$F" "${FILES[@]}" --clobber
