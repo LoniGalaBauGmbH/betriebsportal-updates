@@ -4,241 +4,551 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Betriebsportal – Software für Büro und Baustelle: Zeiterfassung, Bautagesbericht, Projekte</title>
-<meta name="description" content="Betriebsportal: Zeiterfassung per QR-Code, Bautagesbericht mit Fotos, Projekte, Einsatzplanung und Urlaub – für GaLaBau, Bau und Handwerk. Läuft auf dem eigenen Computer, in wenigen Minuten eingerichtet.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%233454d1'/%3E%3Cpath d='M8.500 16.500l5 5L24 11' fill='none' stroke='white' stroke-width='3.400'/%3E%3C/svg%3E">
+<meta name="description" content="Betriebsportal: Zeiterfassung per QR-Code, Bautagesbericht mit Fotos, Projekte, Rechnungen und Urlaub – für GaLaBau, Bau und Handwerk. Läuft auf dem eigenen Computer, in wenigen Minuten eingerichtet.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0d0e'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11.5' fill='none' stroke='%2318e299' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/inter-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:"Nunito Sans";font-weight:400;font-display:swap;src:url(fonts/nunito-sans-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:"Nunito Sans";font-weight:600;font-display:swap;src:url(fonts/nunito-sans-latin-600-normal.woff2) format("woff2")}
-@font-face{font-family:"Nunito Sans";font-weight:700;font-display:swap;src:url(fonts/nunito-sans-latin-700-normal.woff2) format("woff2")}
-@font-face{font-family:"Nunito Sans";font-weight:800;font-display:swap;src:url(fonts/nunito-sans-latin-800-normal.woff2) format("woff2")}
-:root{--bg:#eef0f3;--white:#fff;--text:#2c3038;--soft:#5d636f;--line:#d9dde4;--a:#3454d1;--a-d:#2942ab;--a-l:#e7ecfb;--navy:#161d33}
-*{box-sizing:border-box}html{scroll-behavior:smooth}main{overflow-x:clip}
-body{margin:0;font:400 17px/1.6 "Nunito Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased}
-img{max-width:100%;height:auto;display:block}a{color:inherit}
-.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
-h1,h2,h3,h4{font-weight:700;line-height:1.2;margin:0;color:var(--text)}
-h1{font-size:clamp(34px,4.5vw,54px);letter-spacing:-.01em}h2{font-size:clamp(27px,3vw,36px)}h3{font-size:21px}
-p{margin:0}
-/* Leisten oben */
-.util{background:var(--white);border-bottom:1px solid var(--line);font-size:13.5px}
-.util .wrap{display:flex;justify-content:flex-end;gap:26px;height:38px;align-items:center}
-.util a{text-decoration:none;color:var(--soft);display:inline-flex;align-items:center;gap:7px}.util a:hover{color:var(--a)}
-header{position:sticky;top:0;z-index:20;background:var(--white);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;height:68px;gap:44px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px;text-decoration:none;color:var(--text)}
-.logo i{display:grid;place-items:center;width:30px;height:30px;background:var(--a)}
-.nav nav{display:flex;gap:34px}.nav nav a{text-decoration:none;font-weight:700;font-size:15.5px;padding:23px 0;border-bottom:3px solid transparent}.nav nav a:hover{border-color:var(--a)}
-.nav .btn{margin-left:auto}
-.btn{display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 20px;background:var(--a);color:#fff;font:700 15.5px/1 inherit;font-family:inherit;text-decoration:none;border:0;cursor:pointer}
-.btn:hover{background:var(--a-d)}.btn svg{flex:none}.btn.lg{height:54px;padding:0 26px;font-size:17px}
-.btn.ghost{background:transparent;color:var(--text);box-shadow:inset 0 0 0 2px var(--text)}.btn.ghost:hover{background:var(--text);color:#fff}
-.more{display:inline-flex;align-items:center;gap:8px;font-weight:700;text-decoration:none;font-size:15.5px}.more::after{content:"→";color:var(--a);font-size:19px;transition:transform .15s}.more:hover::after{transform:translateX(4px)}
-/* Einstieg */
-.hero{padding:58px 0 0}
-.hero h2{font-size:clamp(20px,2.3vw,28px);margin-top:22px;max-width:30ch}
-.hero .intro{max-width:76ch;margin:18px 0 0;color:var(--soft)}
-.hero .acts{display:flex;gap:14px;flex-wrap:wrap;margin:28px 0 0}
-.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:44px}
-.tile{background:var(--white);text-decoration:none;display:flex;flex-direction:column;border-bottom:3px solid transparent;transition:border-color .15s}
-.tile:hover{border-color:var(--a)}.tile .pic{aspect-ratio:4/3;overflow:hidden;background:var(--a-l)}.tile img{width:100%;height:100%;object-fit:cover;object-position:top left}
-.tile b{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;font-size:20px;font-weight:700}.tile b::after{content:"→";color:var(--a)}
-section{padding:84px 0}
-.h{margin-bottom:34px}.h p{color:var(--soft);max-width:70ch;margin-top:12px}
-/* Branchen-Reiter */
-.tabs{display:flex;gap:34px;border-bottom:1px solid #c7ccd6;margin-bottom:38px;overflow-x:auto}
-.tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:0 0 13px;font:700 15.5px inherit;font-family:inherit;color:var(--soft);cursor:pointer;white-space:nowrap}
-.tabs button[aria-selected=true]{color:var(--text);border-color:var(--a)}
-.pane{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:60px;align-items:center}.pane[hidden]{display:none}
-.pane .pic{background:var(--white);border:1px solid var(--line);aspect-ratio:4/3;overflow:hidden}.pane .pic img{width:100%;height:100%;object-fit:cover;object-position:top left}
-.pane h3{font-size:clamp(26px,2.8vw,34px);margin-bottom:22px}
-.sq{list-style:none;margin:0 0 28px;padding:0;display:grid;gap:11px;font-size:18.500px}
-.sq li{display:flex;gap:12px;align-items:center}.sq li::before{content:"";width:13px;height:13px;background:var(--a);flex:none}
-/* Zahlen */
-.band{background:var(--navy);color:#fff;padding:78px 0}
-.band h2{color:#fff}.band .h p{color:#b9c1d6}
-.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:44px}
-.fact{background:var(--a);padding:24px 24px 22px}.fact small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.75;min-height:17px}
-.fact b{display:block;font-size:clamp(40px,4.4vw,58px);font-weight:800;line-height:1.05;margin:4px 0 8px}.fact span{font-weight:700;font-size:15px}
-/* Aufruf */
-.call{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:60px;align-items:center}
-.call p{font-size:19px;font-weight:600;margin:14px 0 26px;max-width:40ch}
-.call .pic{border:1px solid var(--line);background:var(--white)}
-/* Vorteile, Funktionen */
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-.card{background:var(--white);padding:26px 26px 28px}
-.card h3{margin-bottom:14px;min-height:2.4em;display:flex;align-items:flex-end}
-.card p{display:flex;gap:12px;font-size:15.5px;color:var(--soft)}
-.card p::before{content:"";width:18px;height:18px;margin-top:3px;flex:none;background:var(--a) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.600'%3E%3Cpath d='m6 12.500 4 4 8-9'/%3E%3C/svg%3E") center/12px no-repeat}
-.fn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
-.fn div{background:var(--white);padding:24px 26px}.fn h3{font-size:18.500px;margin-bottom:6px;display:flex;gap:11px;align-items:center}.fn h3::before{content:"";width:11px;height:11px;background:var(--a);flex:none}
-.fn p{font-size:15.5px;color:var(--soft)}
-/* Schritte */
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;counter-reset:s}
-.step{background:var(--white);padding:28px 26px;counter-increment:s;border-top:3px solid var(--a)}
-.step::before{content:"Schritt " counter(s);display:block;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--a);margin-bottom:12px}
-.step h3{margin-bottom:8px}.step p{font-size:15.5px;color:var(--soft)}
-.note{margin-top:22px;background:var(--a-l);border-left:4px solid var(--a);padding:18px 22px;font-size:16px}.note b{font-weight:700}
-/* Download */
-.dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
-.dl>div{background:var(--white);padding:30px;display:flex;flex-direction:column;gap:12px;align-items:flex-start;border-top:3px solid transparent}.dl>div.best{border-color:var(--a)}
-.dl small{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}.dl h3{font-size:30px;margin-bottom:6px}
-.dl .alt{font-size:14.500px;color:var(--soft);border-top:1px solid var(--line);padding-top:14px;margin-top:8px;width:100%}.dl .alt b{color:var(--text)}.dl .alt a{color:var(--a);font-weight:700}
-.ver{margin-top:18px;color:var(--soft);font-size:14.5px}
-/* Fragen */
-.faq{background:var(--white)}
-details{border-bottom:1px solid var(--line)}details:last-child{border-bottom:0}
-summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:16px;padding:20px 26px;font-weight:700;font-size:18px}
-summary::-webkit-details-marker{display:none}summary::after{content:"+";margin-left:auto;font-size:24px;font-weight:400;color:var(--a);line-height:1}
-details[open] summary::after{content:"–"}details p{padding:0 26px 22px;color:var(--soft);max-width:80ch}
-/* Kontakt-Band, Fuß */
-.contact{background:var(--navy);color:#fff;padding:64px 0}.contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:center}
-.contact h2{color:#fff}.contact p{color:#b9c1d6;margin-top:12px;max-width:52ch}.contact .btn{justify-self:end;background:#fff;color:var(--navy)}.contact .btn:hover{background:var(--a-l)}
-footer{background:var(--white);padding:54px 0 30px;font-size:15px}
-footer .cols{display:grid;grid-template-columns:1.3fr .8fr 1.2fr 1.4fr;gap:44px}
-footer h4{font-size:15.5px;margin-bottom:12px}footer p{margin:0 0 6px;color:var(--soft)}footer nav{display:grid;gap:6px}footer nav a{text-decoration:none;color:var(--soft)}footer a:hover{color:var(--a)}
-footer .legal{margin-top:38px;padding-top:18px;border-top:1px solid var(--line);color:var(--soft);font-size:14px}
-@media (max-width:920px){
-  .util{display:none}.nav nav{display:none}.nav{height:60px;gap:12px}.nav .btn{height:40px;padding:0 14px;font-size:14.5px}.logo{font-size:19px}
-  .tiles,.cards,.fn,.steps,.dl{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .pane,.call,.contact .wrap{grid-template-columns:minmax(0,1fr);gap:28px}.contact .btn{justify-self:start}
-  .card h3{min-height:0}section{padding:60px 0}.band{padding:60px 0}footer .cols{grid-template-columns:minmax(0,1fr);gap:26px}
-  .hero{padding-top:40px}
+@font-face{font-family:"Inter";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Inter";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/inter-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C0,U+2113}
+@font-face{font-family:"Inter";font-weight:500;font-style:normal;font-display:swap;src:url(fonts/inter-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Inter";font-weight:500;font-style:normal;font-display:swap;src:url(fonts/inter-latin-ext-500-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C0,U+2113}
+@font-face{font-family:"Inter";font-weight:600;font-style:normal;font-display:swap;src:url(fonts/inter-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:500;font-style:normal;font-display:swap;src:url(fonts/jetbrains-mono-latin-500-normal.woff2) format("woff2")}
+/* Nach dem Vorbild Mintlify: weißer Grund, feines Linienraster, schwarze Schalter, Mintgrün als Akzent */
+:root{--bg:#fff;--ink:#0b0d0e;--body:#3f4447;--muted:#5d6266;--hair:#ebebe9;--hair-2:#dededb;--card:#f7f7f5;--mint:#5b9bff;--green:#1b5fe4;--green-soft:#e8f0fe;--ease:cubic-bezier(.23,1,.32,1);--col:1128px;--sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--body);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;letter-spacing:-.006em}
+::selection{background:var(--mint);color:var(--ink)}
+img,svg{max-width:100%;display:block}img{height:auto}
+a{color:var(--ink);text-underline-offset:3px;text-decoration-color:var(--hair-2)}a:hover{text-decoration-color:var(--ink)}
+h1,h2,h3{margin:0;color:var(--ink);font-weight:500;letter-spacing:-.03em;text-wrap:balance}
+h2{font-size:clamp(26px,2.5vw,32px);line-height:1.2}
+h3{font-size:16px;line-height:1.4;letter-spacing:-.012em}
+p{margin:0}b,strong{font-weight:500;color:var(--ink)}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:6px}
+
+.col{width:min(var(--col),100% - 32px);margin-inline:auto;border-inline:1px solid var(--hair);position:relative}
+.band{border-top:1px solid var(--hair)}
+.pad{padding:72px 48px}
+.label{position:relative;display:block;font-size:12.5px;font-weight:500;color:var(--green);margin-bottom:18px}
+.label::before{content:"";position:absolute;left:-49px;top:-2px;width:2px;height:22px;background:var(--green)}
+.head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+.head p{margin-top:12px;max-width:56ch;color:var(--muted)}
+.mono{font:500 11.5px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--green)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:38px;padding:0 14px;border-radius:7px;border:1px solid transparent;font:500 14px/1 var(--sans);letter-spacing:-.005em;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background-color .15s var(--ease),border-color .15s var(--ease),transform .15s var(--ease)}
+.btn:active{transform:scale(.98)}
+.btn.blue{background:var(--green);color:#fff;box-shadow:0 1px 2px rgba(27,95,228,.3),inset 0 1px 0 rgba(255,255,255,.14)}.btn.blue:hover{background:#174fc2}.btn.blue svg{opacity:.85}.btn.dark{background:var(--ink);color:#fff}.btn.dark:hover{background:#262a2c}
+.btn.light{background:#fff;color:var(--ink);border-color:var(--hair-2);box-shadow:0 1px 2px rgba(11,13,14,.04)}.btn.light:hover{background:var(--card)}
+.btn svg{opacity:.7;transition:transform .15s var(--ease)}.btn:hover svg{transform:translateX(2px)}
+.btn.lg{height:44px;padding:0 18px;font-size:15px}
+
+.top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.86);-webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--hair)}
+.top .in{width:min(var(--col),100% - 32px);margin-inline:auto;display:flex;align-items:center;gap:28px;height:64px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:600;font-size:17px;letter-spacing:-.03em;color:var(--ink);text-decoration:none}
+.logo i{display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:var(--green);color:#fff}
+.top nav{display:flex;gap:26px;margin-inline:auto}
+.top nav a{color:var(--ink);text-decoration:none;font-size:14px;font-weight:500}.top nav a:hover{color:var(--green)}
+.top .right{display:flex;gap:8px;align-items:center}
+.menu{display:none;position:relative}
+.menu summary{display:grid;place-items:center;width:38px;height:38px;border:1px solid var(--hair-2);border-radius:7px;cursor:pointer;list-style:none;color:var(--ink)}.menu summary::-webkit-details-marker{display:none}
+.menu div{position:absolute;right:0;top:46px;width:230px;padding:6px;border:1px solid var(--hair-2);border-radius:12px;background:#fff;box-shadow:0 16px 40px rgba(11,13,14,.12);display:grid}
+.menu div a{padding:10px 12px;border-radius:7px;text-decoration:none;font-size:15px;font-weight:500}.menu div a:hover{background:var(--card)}
+
+.hero{position:relative;overflow:hidden}
+.waves{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none}
+.hero .col{border-inline-color:transparent}
+.hero .grid{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:40px;padding:76px 0 0 48px;align-items:start}
+.pill{display:inline-flex;align-items:center;gap:10px;height:30px;padding:0 10px 0 12px;border:1px solid var(--hair-2);border-radius:7px;background:#fff;font-size:12.5px;font-weight:500;color:var(--ink);text-decoration:none;box-shadow:0 1px 2px rgba(11,13,14,.04)}
+.pill code{font:500 12px/1 var(--mono);color:var(--green);background:var(--green-soft);padding:4px 6px;border-radius:4px}
+.hero h1{margin-top:22px;font-size:clamp(38px,4.4vw,54px);line-height:1.08;letter-spacing:-.04em}
+.hero .sub{margin-top:18px;font-size:17px;line-height:1.55;color:var(--muted);max-width:40ch}
+.hero .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.hero .say{padding-bottom:84px}
+.window{margin:54px -220px 0 0;border:1px solid var(--hair-2);border-bottom:0;border-radius:14px 14px 0 0;background:#fff;box-shadow:0 30px 80px rgba(11,13,14,.12),0 0 0 6px rgba(255,255,255,.6);overflow:hidden;position:relative}
+.window .bar{display:flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-bottom:1px solid var(--hair)}
+.window .bar i{width:9px;height:9px;border-radius:50%;background:var(--hair-2)}
+.window .bar span{margin-left:10px;font-size:12px;color:var(--muted)}
+.floater{position:absolute;left:-58px;bottom:38px;width:176px;border:1px solid var(--hair-2);border-radius:11px;background:#fff;padding:5px;box-shadow:0 24px 60px rgba(11,13,14,.18)}
+.floater img{border-radius:7px}
+.stage{position:relative}
+
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.stats div{padding:40px 48px;border-left:1px solid var(--hair)}.stats div:first-child{border-left:0}
+.stats b{display:block;font-size:40px;line-height:1.1;font-weight:500;letter-spacing:-.04em;color:var(--ink);font-variant-numeric:tabular-nums}
+.stats span{display:block;margin-top:8px;font-size:14px;color:var(--muted)}
+
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:40px}
+.cardx{background:var(--card);border:1px solid var(--hair);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.cardx .art{height:268px;padding:26px 26px 0;display:grid;place-items:start center;overflow:hidden;background:var(--card)}
+.cardx .art img{border:1px solid var(--hair-2);border-bottom:0;border-radius:10px 10px 0 0;background:#fff;box-shadow:0 14px 34px rgba(11,13,14,.1)}
+.cardx .art img.ph{width:min(236px,64%);border-radius:10px 10px 0 0;padding:4px 4px 0}
+.cardx .art img.wd{width:min(330px,82%)}
+.cardx .txt{padding:20px 24px 24px;background:#fff;border-top:1px solid var(--hair)}
+.cardx .txt h3{margin:8px 0 6px}
+.cardx .txt p{font-size:14.5px;color:var(--muted)}
+.fine-note{margin-top:14px;font-size:13px;color:var(--muted)}
+
+.vs .row{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;padding:56px 48px}
+.vs h2{position:relative}.vs h2::before{content:"";position:absolute;left:-49px;top:4px;width:2px;height:26px;background:var(--hair-2)}
+.vs .row.on h2::before{background:var(--green)}
+.vs ul{margin:0;padding:0;list-style:none}
+.vs li{display:flex;gap:14px;align-items:flex-start;padding:15px 0;border-top:1px solid var(--hair);font-size:15px;color:var(--ink);font-weight:500}.vs li:first-child{border-top:0;padding-top:4px}
+.vs li svg{flex:none;margin-top:3px;color:#8b9094}.vs .on li svg{color:var(--green)}
+.vsline{display:flex;align-items:center;gap:14px;margin:0 48px;color:var(--green);font:500 12px/1 var(--mono)}
+.vsline::before,.vsline::after{content:"";flex:1;height:1px;background:var(--hair)}
+
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:40px}
+.f{background:var(--card);border:1px solid var(--hair);border-radius:12px;padding:22px 22px 24px;min-height:176px;display:flex;flex-direction:column}
+.f svg{color:var(--muted);margin-bottom:auto}
+.f h3{margin:28px 0 6px}
+.f p{font-size:14.5px;color:var(--muted)}
+.f.big{grid-column:span 2;grid-row:span 2;padding:0;overflow:hidden;position:relative}
+.f.big .art{flex:1;min-height:270px;padding:28px 0 0 28px;overflow:hidden;position:relative}
+.f.big .art img{width:118%;max-width:none;border:1px solid var(--hair-2);border-radius:10px 0 0 0;box-shadow:0 14px 34px rgba(11,13,14,.1)}
+.f.big .txt{padding:20px 24px 24px;background:#fff;border-top:1px solid var(--hair)}.f.big h3{margin:0 0 6px}
+
+.tabs{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--hair-2);border-radius:9px;background:var(--card);margin-top:32px;max-width:100%;flex-wrap:wrap}
+.tabs button{height:34px;padding:0 14px;border:0;border-radius:6px;background:transparent;font:500 14px/1 var(--sans);color:var(--muted);cursor:pointer}
+.tabs button[aria-selected="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(11,13,14,.08),0 0 0 1px var(--hair)}
+.pane{margin-top:16px;border:1px solid var(--hair);border-radius:12px;padding:28px 30px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:30px;align-items:center;background:#fff}
+.pane h3{font-size:22px;letter-spacing:-.03em}
+.pane ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+.pane li{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--hair);font-size:15px;color:var(--ink)}
+.pane li svg{flex:none;margin-top:4px;color:var(--green)}
+.pane .btn{margin-top:18px}
+
+.center{text-align:center}.center .mono{display:block;margin-bottom:14px}.center h2{font-size:clamp(28px,3vw,36px)}.center p.lead{margin:14px auto 0;max-width:52ch;color:var(--muted)}
+.price{margin:40px auto 0;max-width:820px;border:1px solid var(--hair-2);border-radius:14px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);overflow:hidden;text-align:left;background:#fff;box-shadow:0 20px 60px rgba(11,13,14,.06)}
+.price .l{padding:30px;background:var(--card);border-right:1px solid var(--hair)}
+.price .amount{margin:14px 0 4px;font-size:clamp(34px,4vw,48px);line-height:1.05;font-weight:500;letter-spacing:-.04em;color:var(--ink);overflow-wrap:anywhere}
+.price .note{color:var(--muted);font-size:14.5px;margin-bottom:22px}
+.price .small{margin-top:14px;font-size:13.5px;color:var(--muted)}
+.price .r{padding:30px}
+.price ul{margin:14px 0 0;padding:0;list-style:none}
+.price li{display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--hair);font-size:14.5px;color:var(--ink)}.price li:first-child{border-top:0}
+.price li svg{flex:none;margin-top:4px;color:var(--green)}
+
+.join{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:48px;align-items:start}
+.join .intro{margin-top:12px;color:var(--muted)}
+.steps{margin:26px 0 0;padding:0;list-style:none;counter-reset:n}
+.steps li{counter-increment:n;display:flex;gap:14px;padding:13px 0;border-top:1px solid var(--hair);font-size:15px;color:var(--ink)}
+.steps li::before{content:counter(n);font:500 12px/22px var(--mono);color:var(--green);width:22px;height:22px;text-align:center;border-radius:6px;background:var(--green-soft);flex:none}
+.form{border:1px solid var(--hair-2);border-radius:14px;padding:26px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;background:#fff;box-shadow:0 20px 60px rgba(11,13,14,.06)}
+.form label{display:block;font-size:13px;font-weight:500;color:var(--ink)}
+.form label.full{grid-column:1/-1}
+.form input,.form select,.form textarea{display:block;width:100%;margin-top:6px;min-height:40px;padding:8px 11px;border:1px solid #8b9094;border-radius:7px;background:#fff;font:400 15px/1.4 var(--sans);color:var(--ink);outline:none;caret-color:var(--green);transition:border-color .15s var(--ease),box-shadow .15s var(--ease)}
+.form select{-webkit-appearance:none;appearance:none;padding-right:34px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%235d6266' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 11px center}
+.form textarea{min-height:84px;resize:vertical}
+.form input:focus,.form select:focus,.form textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px var(--green-soft)}
+.form [aria-invalid="true"]{border-color:#c0352b;box-shadow:0 0 0 3px #fbe5e2}
+.form .send{grid-column:1/-1;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.form .hint{font-size:13px;color:var(--muted);flex:1;min-width:200px}
+.form .err{grid-column:1/-1;color:#c0352b;font-size:14px;font-weight:500}
+.done{grid-column:1/-1;padding:14px 16px;border:1px solid var(--hair-2);border-radius:10px;background:var(--green-soft);color:var(--ink);font-size:14.5px}.done b{display:block;margin-bottom:2px}.done .btn{margin-top:10px}
+
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:40px -48px -72px;border-top:1px solid var(--hair);list-style:none;padding:0}
+.how li{padding:32px 48px 40px;border-left:1px solid var(--hair)}.how li:first-child{border-left:0}
+.how h3{margin:14px 0 6px}
+.how p{font-size:14.5px;color:var(--muted)}
+.note-wrap{padding:28px 48px}
+.note-box{padding:18px 20px;border:1px solid var(--hair);border-radius:12px;background:var(--card);font-size:14.5px;color:var(--body)}
+
+.dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:36px}
+.dlbox{border:1px solid var(--hair);border-radius:12px;padding:26px;background:var(--card)}
+.dlbox.best{background:#fff;border-color:var(--ink);box-shadow:0 20px 60px rgba(11,13,14,.06)}
+.dlbox h3{font-size:22px;letter-spacing:-.03em;margin-bottom:16px}
+.dlbox p{margin-top:16px;font-size:14px;color:var(--muted)}
+.ver{margin-top:18px;font-size:14px;color:var(--muted)}
+
+.faq{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:48px;align-items:start}
+.faq .intro{margin-top:12px;color:var(--muted)}
+.faq details{border-top:1px solid var(--hair)}.faq details:last-child{border-bottom:1px solid var(--hair)}
+.faq summary{display:flex;align-items:center;gap:16px;padding:16px 0;cursor:pointer;list-style:none;font-weight:500;font-size:15.5px;color:var(--ink)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;margin-left:auto;width:8px;height:8px;border:solid var(--muted);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);transition:transform .2s var(--ease)}
+.faq details[open] summary::after{transform:rotate(-135deg)}
+.faq details p{padding:0 32px 18px 0;color:var(--muted);font-size:15px;max-width:66ch}
+
+.end{position:relative;overflow:hidden;text-align:center}
+.end .pad{padding:96px 48px 0}
+.end h2{font-size:clamp(30px,3.6vw,44px);letter-spacing:-.04em;line-height:1.1}
+.end p{margin:16px auto 26px;max-width:50ch;color:var(--muted)}
+.end .acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.mock{position:relative;margin:56px auto 0;width:min(560px,100%);border:1px solid var(--hair-2);border-bottom:0;border-radius:14px 14px 0 0;background:#fff;padding:14px;box-shadow:0 20px 60px rgba(11,13,14,.08)}
+.mock i{display:block;height:12px;border-radius:99px;background:var(--hair);margin-bottom:10px}.mock i.g{background:var(--mint);width:26%}.mock i.s{width:42%}.mock i.m{width:68%}.mock i.l{height:26px;border-radius:8px;background:var(--card);border:1px solid var(--hair)}
+.end .waves{opacity:.8;top:auto;bottom:-10%;height:70%}
+
+footer{border-top:1px solid var(--hair);font-size:14px;color:var(--muted)}
+footer .pad{padding-bottom:36px}
+footer .cols{display:grid;grid-template-columns:1.1fr .7fr 1.3fr 1.5fr;gap:36px}
+footer h3{font-size:13px;margin-bottom:12px}
+footer a{color:var(--body)}
+footer ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+footer ul a{text-decoration:none}footer ul a:hover{color:var(--ink)}
+footer .logo{margin-bottom:12px}
+footer .second{margin-top:10px}
+footer .fine{margin-top:40px;padding-top:20px;border-top:1px solid var(--hair);font-size:13px}
+
+@media (prefers-reduced-motion:no-preference){
+  .hero .pill,.hero h1,.hero .sub,.hero .acts{animation:up .7s var(--ease) both}.hero h1{animation-delay:.05s}.hero .sub{animation-delay:.1s}.hero .acts{animation-delay:.15s}
+  .window{animation:rise .9s var(--ease) .15s both}.floater{animation:rise .9s var(--ease) .32s both}
+  .hero .waves{animation:fade 1.6s ease .1s both}
+  @keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  @keyframes rise{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+
+/* ---------- Bewegung ---------- */
+.btn{transition:background-color .15s,border-color .15s,color .15s,transform .12s var(--ease)}
+.btn:active{transform:scale(.97)}
+.top{transition:box-shadow .25s}.top.scrolled{box-shadow:0 10px 30px rgba(11,13,14,.06)}
+.top nav a{transition:color .15s}.top nav a.cur{color:var(--green)}
+.pill svg{transition:transform .15s var(--ease)}.pill:hover svg{transform:translateX(2px)}
+.cardx,.f,.dlbox{transition:border-color .2s,box-shadow .3s,transform .3s var(--ease)}
+.cardx .art img,.f.big .art img{transition:transform .5s var(--ease)}
+.f svg{transition:color .2s}
+@media (hover:hover){
+  .cardx:hover,.f:hover,.dlbox:hover{border-color:#cfcfca;box-shadow:0 18px 44px rgba(11,13,14,.08);transform:translateY(-3px)}
+  .cardx:hover .art img{transform:translateY(-8px)}
+  .f.big:hover .art img{transform:translate(-8px,-6px)}
+  .f:hover>svg{color:var(--green)}
+}
+.tabs{position:relative}
+.tabs .ind{position:absolute;left:0;top:0;border-radius:6px;background:#fff;box-shadow:0 1px 2px rgba(11,13,14,.08),0 0 0 1px var(--hair);pointer-events:none}
+.tabs.go .ind{transition:transform .3s var(--ease),width .3s var(--ease),height .3s var(--ease)}
+.tabs.has-ind button{position:relative;z-index:1;transition:color .2s}
+.tabs.has-ind button[aria-selected="true"]{background:transparent;box-shadow:none}
+.wv .glint{display:none}
+.anim .rv{opacity:0;transform:translateY(16px);transition:opacity .6s var(--ease) var(--d,0s),transform .75s var(--ease) var(--d,0s)}
+.anim .rv.in{opacity:1;transform:none}
+.anim .label::before,.anim .vs h2::before{transform-origin:top;transition:transform .55s var(--ease) .2s}
+.anim .label:not(.in)::before,.anim .vs h2:not(.in)::before{transform:scaleY(0)}
+.anim .vsline::before,.anim .vsline::after{transition:transform .9s var(--ease) .1s}
+.anim .vsline::before{transform-origin:right}.anim .vsline::after{transform-origin:left}
+.anim .vsline:not(.in)::before,.anim .vsline:not(.in)::after{transform:scaleX(0)}
+.anim .vs li svg{transition:transform .45s var(--ease) calc(var(--d,0s) + .15s),opacity .3s calc(var(--d,0s) + .15s)}
+.anim .vs li:not(.in) svg{transform:scale(.3) rotate(-30deg);opacity:0}
+.anim .pane.sw{animation:paneIn .4s var(--ease) both}
+.anim .pane.sw li{animation:up .45s var(--ease) both;animation-delay:calc(var(--n,0)*35ms + 60ms)}
+.anim .hero h1{animation:none}
+.anim .hero h1 .w{display:inline-block;animation:word .8s var(--ease) both;animation-delay:calc(.08s + var(--n)*.075s)}
+.anim .window{animation:rise2 1.1s var(--ease) .2s both}
+.anim .floater{animation:rise .9s var(--ease) .45s both,bob 6.5s ease-in-out 1.5s infinite}
+.anim .hero .wv{animation:fade 1.2s ease .1s both,drift 18s ease-in-out infinite alternate}
+.anim .wv .draw path{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.2s var(--ease) both;animation-delay:calc(.15s + var(--i)*26ms)}
+.anim .wv .glint{display:block}
+.anim .wv .glint path{stroke:#1b5fe4;stroke-width:1.8;stroke-linecap:round;stroke-dasharray:.07 .93;stroke-dashoffset:1;opacity:0;animation:flow 7s linear infinite;animation-delay:calc(2.2s + var(--i)*.85s)}
+.anim .end .waves{animation:drift 14s ease-in-out infinite alternate}
+.anim .wv.off *,.anim .wv.off{animation-play-state:paused}
+@keyframes word{from{opacity:0;transform:translateY(.45em);filter:blur(6px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes rise2{from{opacity:0;transform:translateY(46px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes bob{0%,100%{transform:none}50%{transform:translateY(-9px)}}
+@keyframes drift{from{transform:scale(1.03) translateY(0)}to{transform:scale(1.03) translateY(-12px)}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes flow{0%{stroke-dashoffset:1;opacity:0}12%{opacity:.9}80%{opacity:.9}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes paneIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@supports (interpolate-size:allow-keywords){
+  @media (prefers-reduced-motion:no-preference){
+    :root{interpolate-size:allow-keywords}
+    .faq details::details-content{block-size:0;overflow:clip;opacity:0;transition:block-size .32s var(--ease),opacity .25s,content-visibility .32s allow-discrete}
+    .faq details[open]::details-content{block-size:auto;opacity:1}
+  }
+}
+
+@media (max-width:1000px){
+  .top nav{display:none}.top .right{margin-left:auto}.menu{display:block}
+  .hero .grid{grid-template-columns:minmax(0,1fr);gap:0;padding:52px 0 0 32px}.hero .say{padding:0 32px 0 0}.window{margin:44px -120px 0 0}.floater{left:auto;right:150px;width:150px}
+  .pad{padding:60px 32px}.label::before{left:-33px}.vs h2::before{left:-33px}.vs .row{grid-template-columns:minmax(0,1fr);gap:22px;padding:44px 32px}.vsline{margin:0 32px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div{padding:30px 32px}.stats div:nth-child(3){border-left:0}.stats div:nth-child(n+3){border-top:1px solid var(--hair)}
+  .feat{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .join,.faq{grid-template-columns:minmax(0,1fr);gap:32px}
+  .how{margin:36px -32px -60px}.how li{padding:28px 32px 34px}.note-wrap{padding:24px 32px}
+  footer .cols{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:680px){
+  .top .right .btn.light{display:none}
+  .hero .grid{padding:36px 0 0 20px}.hero .say{padding-right:20px}.hero h1{font-size:36px;margin-top:18px}.hero .sub{font-size:16px;margin-top:14px}.hero .acts{margin-top:22px}.hero .acts .btn{flex:1 1 auto}
+  .window{margin:34px -260px 0 0}.floater{right:auto;left:8px;bottom:24px;width:118px;border-radius:9px}.floater img{border-radius:6px}
+  .pad{padding:48px 20px}.label::before{left:-21px}.vs h2::before{left:-21px}.vs .row{padding:36px 20px}.vsline{margin:0 20px}
+  .head{grid-template-columns:minmax(0,1fr)}
+  .stats div{padding:24px 20px}.stats b{font-size:30px}
+  .cards,.feat,.dl{grid-template-columns:minmax(0,1fr)}.f.big{grid-column:auto;grid-row:auto}.cardx .art{height:240px}
+  .pane{grid-template-columns:minmax(0,1fr);padding:22px 20px;gap:14px}.pane ul{grid-template-columns:minmax(0,1fr)}
+  .price{grid-template-columns:minmax(0,1fr)}.price .l{border-right:0;border-bottom:1px solid var(--hair)}.price .l,.price .r{padding:24px 20px}
+  .form{grid-template-columns:minmax(0,1fr);padding:20px}
+  .how{grid-template-columns:minmax(0,1fr);margin:30px -20px -48px}.how li{padding:24px 20px;border-left:0;border-top:1px solid var(--hair)}.how li:first-child{border-top:0}.note-wrap{padding:20px}
+  .end .pad{padding:68px 20px 0}
+  footer .cols{grid-template-columns:minmax(0,1fr)}
 }
 </style>
 </head>
 <body>
-<div class="util"><div class="wrap">
-  <a href="#download"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>Download</a>
-  <a href="#fragen">Häufige Fragen</a>
-  <a href="mailto:info@loni-galabau.de"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3.500" y="5.500" width="17" height="13"/><path d="m4.500 7.500 7.500 5.500 7.500-5.500"/></svg>Kontakt</a>
-</div></div>
-<header><div class="wrap nav">
-  <a class="logo" href="#"><i><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.200"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg></i>Betriebsportal</a>
-  <nav><a href="#branchen">Branchen</a><a href="#funktionen">Funktionen</a><a href="#vorteile">Vorteile</a><a href="#start">Einrichtung</a><a href="#fragen">Fragen</a></nav>
-  <a class="btn" href="#download">Herunterladen</a>
-</div></header>
+
+<header class="top" id="top">
+  <div class="in">
+    <a class="logo" href="#top" aria-label="Betriebsportal, zum Seitenanfang"><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>betriebsportal</a>
+    <nav aria-label="Seite"><a href="#alltag">So läuft ein Tag</a><a href="#funktionen">Funktionen</a><a href="#branchen">Branchen</a><a href="#preis">Preis</a><a href="#fragen">Fragen</a></nav>
+    <div class="right"><a class="btn light" href="#download">Herunterladen</a><a class="btn dark" href="#anmelden">Online anmelden</a>
+      <details class="menu"><summary aria-label="Menü"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><div><a href="#alltag">So läuft ein Tag</a><a href="#funktionen">Funktionen</a><a href="#branchen">Branchen</a><a href="#vorteile">Vorteile</a><a href="#preis">Preis</a><a href="#einrichtung">Einrichtung</a><a href="#download">Download</a><a href="#fragen">Fragen</a></div></details></div>
+  </div>
+</header>
 
 <main>
-<section class="hero" style="padding-bottom:84px"><div class="wrap">
-  <h1>Büro und Baustelle digital führen.</h1>
-  <h2>Software für Zeiterfassung, Bautagesbericht und Projekte – für GaLaBau, Bau und Handwerk.</h2>
-  <p class="intro">Mit dem Betriebsportal erfassen Ihre Mitarbeiter Arbeitszeiten per QR-Code, dokumentieren die Baustelle mit Fotos und schreiben den Tagesbericht direkt am Handy. Im Büro sehen Sie Stunden, Urlaub, Projekte und Termine an einem Ort. Das Programm läuft auf Ihrem eigenen Computer und ist in wenigen Minuten eingerichtet.</p>
-  <div class="acts"><a class="btn lg" href="#download">Jetzt herunterladen</a><a class="btn lg ghost" href="#funktionen">Funktionen ansehen</a></div>
-  <div class="tiles">
-    <a class="tile" href="#funktionen"><div class="pic"><img src="img/kachel-zeit.jpg" alt="Zeiterfassung am Handy: eingestempelt, Stunden heute" width="800" height="600"></div><b>Zeiten erfassen</b></a>
-    <a class="tile" href="#funktionen"><div class="pic"><img src="img/kachel-doku.jpg" alt="Tagesberichte und Fotos einer Baustelle, nach Tagen sortiert" width="800" height="600"></div><b>Baustelle dokumentieren</b></a>
-    <a class="tile" href="#funktionen"><div class="pic"><img src="img/kachel-team.jpg" alt="Stundenkonten und Urlaub aller Mitarbeiter" width="800" height="600"></div><b>Stunden auswerten</b></a>
+<div class="hero">
+  <svg class="waves wv" viewBox="0 0 1600 760" preserveAspectRatio="none" fill="none" stroke-width="1.1" aria-hidden="true"><defs><linearGradient id="wg" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#1b5fe4" stop-opacity=".0"/><stop offset=".18" stop-color="#1b5fe4" stop-opacity=".85"/><stop offset=".62" stop-color="#5b9bff"/><stop offset="1" stop-color="#a9c8ff" stop-opacity=".55"/></linearGradient></defs><g class="draw" stroke="url(#wg)"><path pathLength="1" d="M0 752.5 L27 753.5 L53 753.8 L80 753.6 L107 753.0 L133 752.0 L160 750.6 L187 748.8 L213 746.7 L240 744.1 L267 741.2 L293 737.9 L320 734.3 L347 730.2 L373 725.7 L400 720.8 L427 715.5 L453 709.8 L480 703.6 L507 696.9 L533 689.8 L560 682.3 L587 674.3 L613 665.8 L640 656.8 L667 647.3 L693 637.4 L720 627.0 L747 616.0 L773 604.6 L800 592.7 L827 580.4 L853 567.5 L880 554.2 L907 540.4 L933 526.2 L960 511.5 L987 496.4 L1013 480.9 L1040 465.0 L1067 448.7 L1093 432.0 L1120 415.0 L1147 397.6 L1173 379.9 L1200 362.0 L1227 343.8 L1253 325.3 L1280 306.6 L1307 287.7 L1333 268.7 L1360 249.5 L1387 230.2 L1413 210.8 L1440 191.4 L1467 171.8 L1493 152.3 L1520 132.8 L1547 113.3 L1573 93.9 L1600 74.5" opacity="0.35" style="--i:0"/><path pathLength="1" d="M0 749.2 L27 750.1 L53 750.4 L80 750.2 L107 749.6 L133 748.5 L160 747.1 L187 745.2 L213 743.0 L240 740.4 L267 737.4 L293 734.0 L320 730.2 L347 726.0 L373 721.3 L400 716.3 L427 710.8 L453 704.9 L480 698.5 L507 691.7 L533 684.4 L560 676.7 L587 668.5 L613 659.8 L640 650.6 L667 640.9 L693 630.7 L720 620.1 L747 608.9 L773 597.3 L800 585.2 L827 572.5 L853 559.5 L880 545.9 L907 531.9 L933 517.4 L960 502.5 L987 487.2 L1013 471.4 L1040 455.2 L1067 438.7 L1093 421.8 L1120 404.6 L1147 387.0 L1173 369.1 L1200 350.9 L1227 332.5 L1253 313.9 L1280 295.0 L1307 275.9 L1333 256.7 L1360 237.3 L1387 217.9 L1413 198.3 L1440 178.7 L1467 159.0 L1493 139.3 L1520 119.7 L1547 100.0 L1573 80.5 L1600 61.0" opacity="0.39" style="--i:1"/><path pathLength="1" d="M0 745.9 L27 746.8 L53 747.1 L80 746.8 L107 746.2 L133 745.0 L160 743.5 L187 741.6 L213 739.3 L240 736.6 L267 733.5 L293 730.0 L320 726.0 L347 721.7 L373 716.9 L400 711.8 L427 706.1 L453 700.0 L480 693.5 L507 686.5 L533 679.0 L560 671.1 L587 662.7 L613 653.7 L640 644.3 L667 634.4 L693 624.1 L720 613.2 L747 601.8 L773 589.9 L800 577.6 L827 564.7 L853 551.4 L880 537.6 L907 523.3 L933 508.6 L960 493.5 L987 477.9 L1013 461.9 L1040 445.5 L1067 428.8 L1093 411.6 L1120 394.2 L1147 376.4 L1173 358.3 L1200 339.9 L1227 321.3 L1253 302.4 L1280 283.4 L1307 264.1 L1333 244.7 L1360 225.2 L1387 205.5 L1413 185.8 L1440 166.0 L1467 146.2 L1493 126.4 L1520 106.6 L1547 86.8 L1573 67.1 L1600 47.5" opacity="0.43" style="--i:2"/><path pathLength="1" d="M0 742.5 L27 743.5 L53 743.7 L80 743.5 L107 742.7 L133 741.6 L160 740.0 L187 738.0 L213 735.6 L240 732.8 L267 729.6 L293 726.0 L320 721.9 L347 717.4 L373 712.5 L400 707.2 L427 701.4 L453 695.1 L480 688.4 L507 681.2 L533 673.6 L560 665.4 L587 656.8 L613 647.7 L640 638.1 L667 628.0 L693 617.3 L720 606.2 L747 594.6 L773 582.5 L800 569.9 L827 556.8 L853 543.3 L880 529.3 L907 514.8 L933 499.8 L960 484.4 L987 468.6 L1013 452.4 L1040 435.8 L1067 418.8 L1093 401.5 L1120 383.8 L1147 365.8 L1173 347.5 L1200 328.9 L1227 310.1 L1253 291.0 L1280 271.8 L1307 252.4 L1333 232.8 L1360 213.1 L1387 193.3 L1413 173.4 L1440 153.4 L1467 133.5 L1493 113.5 L1520 93.5 L1547 73.6 L1573 53.8 L1600 34.0" opacity="0.48" style="--i:3"/><path pathLength="1" d="M0 739.2 L27 740.1 L53 740.3 L80 740.1 L107 739.3 L133 738.1 L160 736.4 L187 734.4 L213 731.9 L240 729.0 L267 725.7 L293 721.9 L320 717.7 L347 713.1 L373 708.1 L400 702.6 L427 696.6 L453 690.2 L480 683.3 L507 676.0 L533 668.1 L560 659.8 L587 650.9 L613 641.6 L640 631.8 L667 621.5 L693 610.6 L720 599.3 L747 587.4 L773 575.1 L800 562.3 L827 549.0 L853 535.2 L880 520.9 L907 506.2 L933 491.0 L960 475.4 L987 459.4 L1013 442.9 L1040 426.1 L1067 408.9 L1093 391.3 L1120 373.4 L1147 355.2 L1173 336.7 L1200 317.9 L1227 298.9 L1253 279.7 L1280 260.2 L1307 240.6 L1333 220.9 L1360 201.0 L1387 181.0 L1413 161.0 L1440 140.9 L1467 120.8 L1493 100.6 L1520 80.5 L1547 60.5 L1573 40.5 L1600 20.6" opacity="0.52" style="--i:4"/><path pathLength="1" d="M0 735.8 L27 736.7 L53 737.0 L80 736.6 L107 735.8 L133 734.6 L160 732.9 L187 730.7 L213 728.1 L240 725.2 L267 721.7 L293 717.9 L320 713.6 L347 708.8 L373 703.6 L400 698.0 L427 691.9 L453 685.3 L480 678.2 L507 670.7 L533 662.6 L560 654.1 L587 645.1 L613 635.5 L640 625.5 L667 614.9 L693 603.9 L720 592.3 L747 580.2 L773 567.7 L800 554.6 L827 541.1 L853 527.0 L880 512.5 L907 497.6 L933 482.2 L960 466.3 L987 450.1 L1013 433.4 L1040 416.4 L1067 398.9 L1093 381.1 L1120 363.0 L1147 344.6 L1173 325.9 L1200 307.0 L1227 287.7 L1253 268.3 L1280 248.7 L1307 228.9 L1333 209.0 L1360 189.0 L1387 168.8 L1413 148.6 L1440 128.4 L1467 108.1 L1493 87.8 L1520 67.6 L1547 47.4 L1573 27.3 L1600 7.3" opacity="0.56" style="--i:5"/><path pathLength="1" d="M0 732.5 L27 733.4 L53 733.6 L80 733.2 L107 732.4 L133 731.0 L160 729.3 L187 727.1 L213 724.4 L240 721.3 L267 717.8 L293 713.8 L320 709.4 L347 704.5 L373 699.2 L400 693.3 L427 687.1 L453 680.3 L480 673.1 L507 665.3 L533 657.1 L560 648.4 L587 639.1 L613 629.4 L640 619.1 L667 608.4 L693 597.1 L720 585.3 L747 573.0 L773 560.2 L800 546.9 L827 533.2 L853 518.9 L880 504.2 L907 489.0 L933 473.4 L960 457.3 L987 440.8 L1013 423.9 L1040 406.6 L1067 389.0 L1093 371.0 L1120 352.7 L1147 334.1 L1173 315.2 L1200 296.0 L1227 276.6 L1253 257.0 L1280 237.2 L1307 217.2 L1333 197.2 L1360 176.9 L1387 156.7 L1413 136.3 L1440 115.9 L1467 95.5 L1493 75.1 L1520 54.7 L1547 34.4 L1573 14.2 L1600 -6.0" opacity="0.59" style="--i:6"/><path pathLength="1" d="M0 729.1 L27 730.0 L53 730.2 L80 729.8 L107 728.9 L133 727.5 L160 725.7 L187 723.4 L213 720.6 L240 717.4 L267 713.8 L293 709.7 L320 705.1 L347 700.1 L373 694.6 L400 688.7 L427 682.2 L453 675.3 L480 667.9 L507 660.0 L533 651.6 L560 642.6 L587 633.2 L613 623.2 L640 612.8 L667 601.8 L693 590.3 L720 578.3 L747 565.8 L773 552.8 L800 539.2 L827 525.2 L853 510.7 L880 495.8 L907 480.4 L933 464.5 L960 448.2 L987 431.5 L1013 414.4 L1040 396.9 L1067 379.1 L1093 360.9 L1120 342.3 L1147 323.5 L1173 304.4 L1200 285.1 L1227 265.5 L1253 245.7 L1280 225.7 L1307 205.6 L1333 185.3 L1360 165.0 L1387 144.5 L1413 124.0 L1440 103.5 L1467 82.9 L1493 62.4 L1520 41.9 L1547 21.4 L1573 1.1 L1600 -19.2" opacity="0.63" style="--i:7"/><path pathLength="1" d="M0 725.7 L27 726.6 L53 726.8 L80 726.4 L107 725.4 L133 724.0 L160 722.1 L187 719.7 L213 716.8 L240 713.6 L267 709.8 L293 705.6 L320 700.9 L347 695.7 L373 690.1 L400 684.0 L427 677.4 L453 670.3 L480 662.7 L507 654.6 L533 646.0 L560 636.9 L587 627.2 L613 617.1 L640 606.4 L667 595.2 L693 583.5 L720 571.2 L747 558.5 L773 545.3 L800 531.5 L827 517.3 L853 502.6 L880 487.4 L907 471.8 L933 455.7 L960 439.2 L987 422.2 L1013 404.9 L1040 387.2 L1067 369.1 L1093 350.7 L1120 332.0 L1147 313.0 L1173 293.7 L1200 274.2 L1227 254.4 L1253 234.4 L1280 214.3 L1307 194.0 L1333 173.6 L1360 153.1 L1387 132.5 L1413 111.8 L1440 91.1 L1467 70.4 L1493 49.8 L1520 29.1 L1547 8.5 L1573 -12.0 L1600 -32.4" opacity="0.67" style="--i:8"/><path pathLength="1" d="M0 722.3 L27 723.2 L53 723.4 L80 722.9 L107 721.9 L133 720.4 L160 718.4 L187 716.0 L213 713.0 L240 709.7 L267 705.8 L293 701.5 L320 696.6 L347 691.3 L373 685.6 L400 679.3 L427 672.5 L453 665.3 L480 657.5 L507 649.2 L533 640.4 L560 631.1 L587 621.2 L613 610.9 L640 600.0 L667 588.6 L693 576.6 L720 564.2 L747 551.2 L773 537.8 L800 523.8 L827 509.3 L853 494.4 L880 479.0 L907 463.1 L933 446.8 L960 430.1 L987 412.9 L1013 395.4 L1040 377.5 L1067 359.2 L1093 340.6 L1120 321.7 L1147 302.5 L1173 283.0 L1200 263.3 L1227 243.3 L1253 223.2 L1280 202.9 L1307 182.4 L1333 161.8 L1360 141.2 L1387 120.4 L1413 99.6 L1440 78.8 L1467 58.0 L1493 37.2 L1520 16.4 L1547 -4.3 L1573 -24.9 L1600 -45.5" opacity="0.70" style="--i:9"/><path pathLength="1" d="M0 718.9 L27 719.8 L53 719.9 L80 719.4 L107 718.4 L133 716.8 L160 714.8 L187 712.2 L213 709.2 L240 705.7 L267 701.8 L293 697.3 L320 692.4 L347 686.9 L373 681.0 L400 674.6 L427 667.6 L453 660.2 L480 652.2 L507 643.8 L533 634.8 L560 625.3 L587 615.2 L613 604.6 L640 593.5 L667 581.9 L693 569.8 L720 557.1 L747 543.9 L773 530.2 L800 516.0 L827 501.4 L853 486.2 L880 470.6 L907 454.5 L933 438.0 L960 421.0 L987 403.7 L1013 385.9 L1040 367.8 L1067 349.3 L1093 330.5 L1120 311.4 L1147 292.0 L1173 272.3 L1200 252.4 L1227 232.3 L1253 212.0 L1280 191.5 L1307 170.9 L1333 150.1 L1360 129.3 L1387 108.4 L1413 87.5 L1440 66.5 L1467 45.6 L1493 24.6 L1520 3.7 L1547 -17.1 L1573 -37.8 L1600 -58.5" opacity="0.73" style="--i:10"/><path pathLength="1" d="M0 715.5 L27 716.4 L53 716.5 L80 716.0 L107 714.9 L133 713.3 L160 711.1 L187 708.5 L213 705.4 L240 701.8 L267 697.7 L293 693.1 L320 688.1 L347 682.5 L373 676.4 L400 669.8 L427 662.7 L453 655.1 L480 647.0 L507 638.3 L533 629.1 L560 619.4 L587 609.2 L613 598.4 L640 587.1 L667 575.3 L693 562.9 L720 550.0 L747 536.6 L773 522.7 L800 508.3 L827 493.4 L853 478.0 L880 462.2 L907 445.9 L933 429.1 L960 412.0 L987 394.4 L1013 376.4 L1040 358.1 L1067 339.4 L1093 320.4 L1120 301.1 L1147 281.5 L1173 261.7 L1200 241.6 L1227 221.3 L1253 200.8 L1280 180.2 L1307 159.4 L1333 138.5 L1360 117.5 L1387 96.5 L1413 75.4 L1440 54.3 L1467 33.2 L1493 12.1 L1520 -8.9 L1547 -29.8 L1573 -50.7 L1600 -71.5" opacity="0.76" style="--i:11"/><path pathLength="1" d="M0 712.1 L27 713.0 L53 713.1 L80 712.5 L107 711.3 L133 709.7 L160 707.5 L187 704.7 L213 701.5 L240 697.8 L267 693.6 L293 688.9 L320 683.7 L347 678.0 L373 671.8 L400 665.0 L427 657.8 L453 650.0 L480 641.7 L507 632.8 L533 623.5 L560 613.6 L587 603.1 L613 592.1 L640 580.6 L667 568.6 L693 556.0 L720 542.9 L747 529.3 L773 515.1 L800 500.5 L827 485.4 L853 469.8 L880 453.7 L907 437.2 L933 420.3 L960 402.9 L987 385.1 L1013 366.9 L1040 348.4 L1067 329.5 L1093 310.3 L1120 290.8 L1147 271.1 L1173 251.0 L1200 230.8 L1227 210.3 L1253 189.7 L1280 168.9 L1307 147.9 L1333 126.9 L1360 105.8 L1387 84.6 L1413 63.3 L1440 42.1 L1467 20.9 L1493 -0.3 L1520 -21.5 L1547 -42.5 L1573 -63.5 L1600 -84.4" opacity="0.79" style="--i:12"/><path pathLength="1" d="M0 708.7 L27 709.6 L53 709.6 L80 709.0 L107 707.8 L133 706.0 L160 703.8 L187 701.0 L213 697.7 L240 693.9 L267 689.5 L293 684.7 L320 679.4 L347 673.5 L373 667.1 L400 660.3 L427 652.8 L453 644.9 L480 636.4 L507 627.4 L533 617.8 L560 607.7 L587 597.0 L613 585.8 L640 574.1 L667 561.9 L693 549.1 L720 535.8 L747 521.9 L773 507.6 L800 492.7 L827 477.4 L853 461.6 L880 445.3 L907 428.6 L933 411.4 L960 393.8 L987 375.8 L1013 357.5 L1040 338.7 L1067 319.7 L1093 300.3 L1120 280.6 L1147 260.6 L1173 240.4 L1200 220.0 L1227 199.4 L1253 178.6 L1280 157.6 L1307 136.5 L1333 115.3 L1360 94.0 L1387 72.7 L1413 51.4 L1440 30.0 L1467 8.6 L1493 -12.7 L1520 -34.0 L1547 -55.2 L1573 -76.3 L1600 -97.3" opacity="0.81" style="--i:13"/><path pathLength="1" d="M0 705.3 L27 706.1 L53 706.1 L80 705.5 L107 704.2 L133 702.4 L160 700.1 L187 697.2 L213 693.8 L240 689.9 L267 685.4 L293 680.5 L320 675.0 L347 669.0 L373 662.5 L400 655.4 L427 647.8 L453 639.7 L480 631.0 L507 621.8 L533 612.1 L560 601.8 L587 590.9 L613 579.5 L640 567.6 L667 555.1 L693 542.1 L720 528.6 L747 514.6 L773 500.0 L800 484.9 L827 469.4 L853 453.4 L880 436.9 L907 419.9 L933 402.5 L960 384.8 L987 366.6 L1013 348.0 L1040 329.1 L1067 309.8 L1093 290.2 L1120 270.4 L1147 250.2 L1173 229.8 L1200 209.2 L1227 188.4 L1253 167.5 L1280 146.4 L1307 125.1 L1333 103.8 L1360 82.4 L1387 60.9 L1413 39.4 L1440 17.9 L1467 -3.6 L1493 -25.0 L1520 -46.4 L1547 -67.7 L1573 -89.0 L1600 -110.1" opacity="0.83" style="--i:14"/><path pathLength="1" d="M0 701.9 L27 702.7 L53 702.7 L80 702.0 L107 700.7 L133 698.8 L160 696.3 L187 693.4 L213 689.9 L240 685.9 L267 681.3 L293 676.2 L320 670.6 L347 664.5 L373 657.8 L400 650.6 L427 642.8 L453 634.5 L480 625.7 L507 616.3 L533 606.3 L560 595.8 L587 584.8 L613 573.2 L640 561.1 L667 548.4 L693 535.2 L720 521.4 L747 507.2 L773 492.4 L800 477.1 L827 461.4 L853 445.1 L880 428.4 L907 411.3 L933 393.7 L960 375.7 L987 357.3 L1013 338.5 L1040 319.4 L1067 300.0 L1093 280.2 L1120 260.2 L1147 239.8 L1173 219.3 L1200 198.5 L1227 177.6 L1253 156.4 L1280 135.2 L1307 113.8 L1333 92.3 L1360 70.7 L1387 49.1 L1413 27.5 L1440 5.9 L1467 -15.7 L1493 -37.3 L1520 -58.8 L1547 -80.2 L1573 -101.6 L1600 -122.8" opacity="0.85" style="--i:15"/><path pathLength="1" d="M0 698.4 L27 699.2 L53 699.2 L80 698.4 L107 697.1 L133 695.1 L160 692.6 L187 689.6 L213 686.0 L240 681.8 L267 677.2 L293 672.0 L320 666.2 L347 659.9 L373 653.1 L400 645.7 L427 637.8 L453 629.3 L480 620.3 L507 610.7 L533 600.6 L560 589.9 L587 578.7 L613 566.9 L640 554.5 L667 541.6 L693 528.2 L720 514.3 L747 499.8 L773 484.8 L800 469.3 L827 453.3 L853 436.9 L880 420.0 L907 402.6 L933 384.8 L960 366.6 L987 348.0 L1013 329.1 L1040 309.8 L1067 290.1 L1093 270.2 L1120 250.0 L1147 229.5 L1173 208.8 L1200 187.8 L1227 166.7 L1253 145.4 L1280 124.0 L1307 102.5 L1333 80.8 L1360 59.2 L1387 37.4 L1413 15.7 L1440 -6.1 L1467 -27.8 L1493 -49.5 L1520 -71.1 L1547 -92.7 L1573 -114.2 L1600 -135.5" opacity="0.87" style="--i:16"/><path pathLength="1" d="M0 695.0 L27 695.8 L53 695.7 L80 694.9 L107 693.5 L133 691.4 L160 688.9 L187 685.7 L213 682.0 L240 677.8 L267 673.0 L293 667.7 L320 661.8 L347 655.4 L373 648.4 L400 640.8 L427 632.8 L453 624.1 L480 614.9 L507 605.1 L533 594.8 L560 583.9 L587 572.5 L613 560.5 L640 547.9 L667 534.9 L693 521.2 L720 507.1 L747 492.4 L773 477.2 L800 461.5 L827 445.3 L853 428.6 L880 411.5 L907 394.0 L933 376.0 L960 357.6 L987 338.8 L1013 319.6 L1040 300.1 L1067 280.3 L1093 260.2 L1120 239.8 L1147 219.1 L1173 198.3 L1200 177.2 L1227 155.9 L1253 134.4 L1280 112.9 L1307 91.2 L1333 69.4 L1360 47.6 L1387 25.8 L1413 3.9 L1440 -18.0 L1467 -39.9 L1493 -61.7 L1520 -83.4 L1547 -105.1 L1573 -126.7 L1600 -148.2" opacity="0.88" style="--i:17"/><path pathLength="1" d="M0 691.5 L27 692.3 L53 692.2 L80 691.3 L107 689.8 L133 687.8 L160 685.1 L187 681.9 L213 678.1 L240 673.7 L267 668.8 L293 663.3 L320 657.3 L347 650.8 L373 643.6 L400 635.9 L427 627.7 L453 618.9 L480 609.5 L507 599.5 L533 589.0 L560 577.9 L587 566.3 L613 554.1 L640 541.4 L667 528.1 L693 514.2 L720 499.9 L747 485.0 L773 469.6 L800 453.7 L827 437.3 L853 420.4 L880 403.1 L907 385.3 L933 367.1 L960 348.5 L987 329.6 L1013 310.2 L1040 290.5 L1067 270.5 L1093 250.2 L1120 229.7 L1147 208.8 L1173 187.8 L1200 166.5 L1227 145.1 L1253 123.5 L1280 101.8 L1307 80.0 L1333 58.1 L1360 36.1 L1387 14.1 L1413 -7.9 L1440 -29.9 L1467 -51.8 L1493 -73.8 L1520 -95.6 L1547 -117.4 L1573 -139.1 L1600 -160.7" opacity="0.89" style="--i:18"/><path pathLength="1" d="M0 688.0 L27 688.8 L53 688.6 L80 687.7 L107 686.2 L133 684.1 L160 681.3 L187 678.0 L213 674.1 L240 669.6 L267 664.6 L293 659.0 L320 652.9 L347 646.1 L373 638.9 L400 631.0 L427 622.6 L453 613.6 L480 604.0 L507 593.9 L533 583.2 L560 571.9 L587 560.1 L613 547.7 L640 534.8 L667 521.3 L693 507.2 L720 492.6 L747 477.5 L773 461.9 L800 445.8 L827 429.2 L853 412.2 L880 394.6 L907 376.7 L933 358.3 L960 339.5 L987 320.3 L1013 300.8 L1040 280.9 L1067 260.8 L1093 240.3 L1120 219.5 L1147 198.6 L1173 177.3 L1200 155.9 L1227 134.3 L1253 112.6 L1280 90.8 L1307 68.8 L1333 46.8 L1360 24.7 L1387 2.6 L1413 -19.6 L1440 -41.7 L1467 -63.8 L1493 -85.8 L1520 -107.8 L1547 -129.7 L1573 -151.5 L1600 -173.3" opacity="0.90" style="--i:19"/><path pathLength="1" d="M0 684.6 L27 685.3 L53 685.1 L80 684.2 L107 682.6 L133 680.3 L160 677.5 L187 674.1 L213 670.1 L240 665.5 L267 660.4 L293 654.7 L320 648.4 L347 641.5 L373 634.1 L400 626.1 L427 617.5 L453 608.3 L480 598.6 L507 588.3 L533 577.4 L560 565.9 L587 553.9 L613 541.3 L640 528.1 L667 514.4 L693 500.2 L720 485.4 L747 470.1 L773 454.3 L800 438.0 L827 421.2 L853 403.9 L880 386.2 L907 368.0 L933 349.4 L960 330.5 L987 311.1 L1013 291.4 L1040 271.4 L1067 251.0 L1093 230.4 L1120 209.4 L1147 188.3 L1173 166.9 L1200 145.4 L1227 123.6 L1253 101.8 L1280 79.8 L1307 57.7 L1333 35.5 L1360 13.3 L1387 -9.0 L1413 -31.2 L1440 -53.4 L1467 -75.7 L1493 -97.8 L1520 -119.9 L1547 -142.0 L1573 -163.9 L1600 -185.7" opacity="0.90" style="--i:20"/><path pathLength="1" d="M0 681.1 L27 681.8 L53 681.5 L80 680.6 L107 678.9 L133 676.6 L160 673.7 L187 670.2 L213 666.1 L240 661.4 L267 656.1 L293 650.3 L320 643.9 L347 636.8 L373 629.3 L400 621.1 L427 612.3 L453 603.0 L480 593.1 L507 582.6 L533 571.5 L560 559.9 L587 547.6 L613 534.8 L640 521.5 L667 507.6 L693 493.2 L720 478.2 L747 462.7 L773 446.6 L800 430.1 L827 413.1 L853 395.7 L880 377.7 L907 359.4 L933 340.6 L960 321.5 L987 301.9 L1013 282.0 L1040 261.8 L1067 241.3 L1093 220.5 L1120 199.4 L1147 178.1 L1173 156.5 L1200 134.8 L1227 113.0 L1253 90.9 L1280 68.8 L1307 46.6 L1333 24.3 L1360 1.9 L1387 -20.4 L1413 -42.8 L1440 -65.2 L1467 -87.5 L1493 -109.8 L1520 -132.0 L1547 -154.1 L1573 -176.2 L1600 -198.1" opacity="0.90" style="--i:21"/><path pathLength="1" d="M0 677.6 L27 678.2 L53 678.0 L80 676.9 L107 675.2 L133 672.9 L160 669.9 L187 666.3 L213 662.1 L240 657.3 L267 651.9 L293 645.9 L320 639.3 L347 632.2 L373 624.4 L400 616.1 L427 607.2 L453 597.7 L480 587.6 L507 576.9 L533 565.6 L560 553.8 L587 541.4 L613 528.4 L640 514.8 L667 500.7 L693 486.1 L720 470.9 L747 455.2 L773 439.0 L800 422.3 L827 405.1 L853 387.4 L880 369.3 L907 350.8 L933 331.8 L960 312.4 L987 292.7 L1013 272.7 L1040 252.3 L1067 231.6 L1093 210.6 L1120 189.3 L1147 167.9 L1173 146.2 L1200 124.3 L1227 102.3 L1253 80.2 L1280 57.9 L1307 35.5 L1333 13.1 L1360 -9.3 L1387 -31.8 L1413 -54.3 L1440 -76.8 L1467 -99.3 L1493 -121.7 L1520 -144.0 L1547 -166.3 L1573 -188.4 L1600 -210.5" opacity="0.90" style="--i:22"/><path pathLength="1" d="M0 674.0 L27 674.7 L53 674.4 L80 673.3 L107 671.5 L133 669.1 L160 666.0 L187 662.3 L213 658.0 L240 653.1 L267 647.6 L293 641.5 L320 634.8 L347 627.5 L373 619.6 L400 611.1 L427 602.0 L453 592.3 L480 582.0 L507 571.2 L533 559.7 L560 547.7 L587 535.1 L613 521.9 L640 508.2 L667 493.9 L693 479.0 L720 463.7 L747 447.7 L773 431.3 L800 414.4 L827 397.0 L853 379.2 L880 360.9 L907 342.1 L933 323.0 L960 303.4 L987 283.6 L1013 263.3 L1040 242.7 L1067 221.9 L1093 200.7 L1120 179.3 L1147 157.7 L1173 135.9 L1200 113.9 L1227 91.7 L1253 69.4 L1280 47.0 L1307 24.5 L1333 2.0 L1360 -20.6 L1387 -43.2 L1413 -65.8 L1440 -88.4 L1467 -111.0 L1493 -133.5 L1520 -155.9 L1547 -178.3 L1573 -200.6 L1600 -222.8" opacity="0.89" style="--i:23"/><path pathLength="1" d="M0 670.5 L27 671.2 L53 670.8 L80 669.7 L107 667.8 L133 665.3 L160 662.2 L187 658.4 L213 653.9 L240 648.9 L267 643.3 L293 637.0 L320 630.2 L347 622.7 L373 614.7 L400 606.0 L427 596.8 L453 586.9 L480 576.5 L507 565.5 L533 553.8 L560 541.6 L587 528.8 L613 515.4 L640 501.5 L667 487.0 L693 472.0 L720 456.4 L747 440.3 L773 423.7 L800 406.6 L827 389.0 L853 370.9 L880 352.4 L907 333.5 L933 314.2 L960 294.5 L987 274.4 L1013 254.0 L1040 233.2 L1067 212.2 L1093 190.9 L1120 169.4 L1147 147.6 L1173 125.6 L1200 103.5 L1227 81.2 L1253 58.7 L1280 36.2 L1307 13.6 L1333 -9.1 L1360 -31.8 L1387 -54.5 L1413 -77.3 L1440 -100.0 L1467 -122.6 L1493 -145.3 L1520 -167.8 L1547 -190.3 L1573 -212.7 L1600 -235.0" opacity="0.88" style="--i:24"/><path pathLength="1" d="M0 667.0 L27 667.6 L53 667.2 L80 666.0 L107 664.1 L133 661.5 L160 658.3 L187 654.4 L213 649.9 L240 644.7 L267 639.0 L293 632.6 L320 625.6 L347 618.0 L373 609.8 L400 601.0 L427 591.6 L453 581.6 L480 570.9 L507 559.7 L533 547.9 L560 535.5 L587 522.5 L613 508.9 L640 494.8 L667 480.1 L693 464.9 L720 449.1 L747 432.8 L773 416.0 L800 398.7 L827 380.9 L853 362.7 L880 344.0 L907 324.9 L933 305.4 L960 285.5 L987 265.2 L1013 244.7 L1040 223.8 L1067 202.6 L1093 181.1 L1120 159.4 L1147 137.5 L1173 115.4 L1200 93.1 L1227 70.6 L1253 48.1 L1280 25.4 L1307 2.7 L1333 -20.1 L1360 -42.9 L1387 -65.8 L1413 -88.6 L1440 -111.5 L1467 -134.3 L1493 -157.0 L1520 -179.7 L1547 -202.3 L1573 -224.8 L1600 -247.2" opacity="0.87" style="--i:25"/><path pathLength="1" d="M0 663.4 L27 664.0 L53 663.6 L80 662.4 L107 660.4 L133 657.7 L160 654.4 L187 650.4 L213 645.8 L240 640.5 L267 634.6 L293 628.1 L320 621.0 L347 613.3 L373 604.9 L400 595.9 L427 586.3 L453 576.2 L480 565.4 L507 554.0 L533 542.0 L560 529.4 L587 516.2 L613 502.4 L640 488.1 L667 473.2 L693 457.8 L720 441.8 L747 425.3 L773 408.3 L800 390.8 L827 372.9 L853 354.4 L880 335.6 L907 316.3 L933 296.6 L960 276.5 L987 256.1 L1013 235.4 L1040 214.3 L1067 193.0 L1093 171.3 L1120 149.5 L1147 127.4 L1173 105.2 L1200 82.7 L1227 60.2 L1253 37.5 L1280 14.7 L1307 -8.2 L1333 -31.1 L1360 -54.0 L1387 -77.0 L1413 -100.0 L1440 -122.9 L1467 -145.8 L1493 -168.7 L1520 -191.5 L1547 -214.2 L1573 -236.8 L1600 -259.4" opacity="0.85" style="--i:26"/><path pathLength="1" d="M0 659.9 L27 660.5 L53 660.0 L80 658.7 L107 656.6 L133 653.9 L160 650.5 L187 646.4 L213 641.6 L240 636.3 L267 630.3 L293 623.6 L320 616.4 L347 608.5 L373 600.0 L400 590.8 L427 581.1 L453 570.7 L480 559.8 L507 548.2 L533 536.0 L560 523.2 L587 509.9 L613 495.9 L640 481.4 L667 466.3 L693 450.7 L720 434.5 L747 417.9 L773 400.7 L800 383.0 L827 364.8 L853 346.2 L880 327.2 L907 307.7 L933 287.8 L960 267.6 L987 247.0 L1013 226.1 L1040 204.9 L1067 183.4 L1093 161.6 L1120 139.6 L1147 117.4 L1173 95.0 L1200 72.4 L1227 49.7 L1253 26.9 L1280 4.0 L1307 -19.0 L1333 -42.0 L1360 -65.1 L1387 -88.2 L1413 -111.2 L1440 -134.3 L1467 -157.3 L1493 -180.3 L1520 -203.2 L1547 -226.0 L1573 -248.8 L1600 -271.4" opacity="0.83" style="--i:27"/><path pathLength="1" d="M0 656.3 L27 656.9 L53 656.3 L80 655.0 L107 652.9 L133 650.1 L160 646.5 L187 642.4 L213 637.5 L240 632.0 L267 625.9 L293 619.1 L320 611.7 L347 603.7 L373 595.0 L400 585.7 L427 575.8 L453 565.3 L480 554.1 L507 542.4 L533 530.0 L560 517.1 L587 503.5 L613 489.4 L640 474.7 L667 459.4 L693 443.6 L720 427.2 L747 410.4 L773 393.0 L800 375.1 L827 356.8 L853 338.0 L880 318.8 L907 299.1 L933 279.1 L960 258.7 L987 237.9 L1013 216.9 L1040 195.5 L1067 173.8 L1093 151.9 L1120 129.7 L1147 107.4 L1173 84.9 L1200 62.2 L1227 39.3 L1253 16.4 L1280 -6.6 L1307 -29.8 L1333 -52.9 L1360 -76.1 L1387 -99.3 L1413 -122.5 L1440 -145.6 L1467 -168.8 L1493 -191.8 L1520 -214.9 L1547 -237.8 L1573 -260.7 L1600 -283.5" opacity="0.81" style="--i:28"/><path pathLength="1" d="M0 652.8 L27 653.3 L53 652.7 L80 651.3 L107 649.1 L133 646.2 L160 642.6 L187 638.3 L213 633.4 L240 627.8 L267 621.5 L293 614.6 L320 607.0 L347 598.9 L373 590.0 L400 580.6 L427 570.5 L453 559.8 L480 548.5 L507 536.6 L533 524.0 L560 510.9 L587 497.1 L613 482.8 L640 467.9 L667 452.5 L693 436.5 L720 419.9 L747 402.9 L773 385.3 L800 367.3 L827 348.7 L853 329.8 L880 310.4 L907 290.6 L933 270.4 L960 249.8 L987 228.9 L1013 207.6 L1040 186.1 L1067 164.3 L1093 142.2 L1120 119.9 L1147 97.4 L1173 74.8 L1200 51.9 L1227 29.0 L1253 5.9 L1280 -17.2 L1307 -40.5 L1333 -63.7 L1360 -87.0 L1387 -110.3 L1413 -133.6 L1440 -156.9 L1467 -180.2 L1493 -203.4 L1520 -226.5 L1547 -249.6 L1573 -272.5 L1600 -295.4" opacity="0.79" style="--i:29"/><path pathLength="1" d="M0 649.2 L27 649.6 L53 649.0 L80 647.6 L107 645.3 L133 642.3 L160 638.6 L187 634.2 L213 629.2 L240 623.5 L267 617.1 L293 610.0 L320 602.4 L347 594.0 L373 585.1 L400 575.5 L427 565.2 L453 554.3 L480 542.9 L507 530.7 L533 518.0 L560 504.7 L587 490.8 L613 476.3 L640 461.2 L667 445.6 L693 429.4 L720 412.6 L747 395.4 L773 377.7 L800 359.4 L827 340.7 L853 321.6 L880 302.0 L907 282.0 L933 261.6 L960 240.9 L987 219.8 L1013 198.4 L1040 176.7 L1067 154.8 L1093 132.6 L1120 110.1 L1147 87.5 L1173 64.7 L1200 41.8 L1227 18.7 L1253 -4.5 L1280 -27.8 L1307 -51.1 L1333 -74.5 L1360 -97.9 L1387 -121.4 L1413 -144.8 L1440 -168.2 L1467 -191.5 L1493 -214.8 L1520 -238.1 L1547 -261.2 L1573 -284.3 L1600 -307.4" opacity="0.76" style="--i:30"/><path pathLength="1" d="M0 645.6 L27 646.0 L53 645.4 L80 643.8 L107 641.5 L133 638.4 L160 634.7 L187 630.2 L213 625.0 L240 619.2 L267 612.7 L293 605.5 L320 597.7 L347 589.2 L373 580.1 L400 570.3 L427 559.9 L453 548.9 L480 537.2 L507 524.9 L533 512.0 L560 498.5 L587 484.4 L613 469.7 L640 454.4 L667 438.6 L693 422.2 L720 405.3 L747 387.9 L773 370.0 L800 351.6 L827 332.7 L853 313.4 L880 293.6 L907 273.5 L933 252.9 L960 232.0 L987 210.8 L1013 189.2 L1040 167.4 L1067 145.3 L1093 123.0 L1120 100.4 L1147 77.6 L1173 54.7 L1200 31.6 L1227 8.4 L1253 -14.9 L1280 -38.3 L1307 -61.8 L1333 -85.3 L1360 -108.8 L1387 -132.3 L1413 -155.8 L1440 -179.3 L1467 -202.8 L1493 -226.2 L1520 -249.6 L1547 -272.9 L1573 -296.1 L1600 -319.2" opacity="0.73" style="--i:31"/><path pathLength="1" d="M0 642.0 L27 642.4 L53 641.7 L80 640.1 L107 637.7 L133 634.5 L160 630.7 L187 626.1 L213 620.8 L240 614.8 L267 608.2 L293 600.9 L320 592.9 L347 584.3 L373 575.0 L400 565.1 L427 554.5 L453 543.3 L480 531.5 L507 519.0 L533 506.0 L560 492.3 L587 478.0 L613 463.1 L640 447.7 L667 431.7 L693 415.1 L720 398.0 L747 380.4 L773 362.3 L800 343.7 L827 324.7 L853 305.2 L880 285.3 L907 264.9 L933 244.2 L960 223.2 L987 201.8 L1013 180.1 L1040 158.1 L1067 135.9 L1093 113.4 L1120 90.7 L1147 67.8 L1173 44.7 L1200 21.5 L1227 -1.8 L1253 -25.2 L1280 -48.8 L1307 -72.3 L1333 -95.9 L1360 -119.6 L1387 -143.2 L1413 -166.8 L1440 -190.5 L1467 -214.0 L1493 -237.6 L1520 -261.0 L1547 -284.4 L1573 -307.8 L1600 -331.1" opacity="0.70" style="--i:32"/><path pathLength="1" d="M0 638.3 L27 638.7 L53 638.0 L80 636.3 L107 633.9 L133 630.6 L160 626.7 L187 622.0 L213 616.6 L240 610.5 L267 603.7 L293 596.3 L320 588.2 L347 579.4 L373 570.0 L400 559.9 L427 549.2 L453 537.8 L480 525.8 L507 513.2 L533 499.9 L560 486.1 L587 471.6 L613 456.6 L640 440.9 L667 424.7 L693 408.0 L720 390.7 L747 372.9 L773 354.7 L800 335.9 L827 316.7 L853 297.0 L880 276.9 L907 256.4 L933 235.6 L960 214.4 L987 192.8 L1013 171.0 L1040 148.8 L1067 126.5 L1093 103.8 L1120 81.0 L1147 58.0 L1173 34.8 L1200 11.5 L1227 -12.0 L1253 -35.5 L1280 -59.2 L1307 -82.8 L1333 -106.6 L1360 -130.3 L1387 -154.1 L1413 -177.8 L1440 -201.5 L1467 -225.2 L1493 -248.9 L1520 -272.4 L1547 -296.0 L1573 -319.4 L1600 -342.8" opacity="0.67" style="--i:33"/><path pathLength="1" d="M0 634.7 L27 635.0 L53 634.2 L80 632.5 L107 630.0 L133 626.7 L160 622.6 L187 617.8 L213 612.3 L240 606.1 L267 599.3 L293 591.7 L320 583.4 L347 574.5 L373 564.9 L400 554.7 L427 543.8 L453 532.3 L480 520.1 L507 507.3 L533 493.9 L560 479.8 L587 465.2 L613 450.0 L640 434.2 L667 417.8 L693 400.9 L720 383.4 L747 365.5 L773 347.0 L800 328.1 L827 308.7 L853 288.8 L880 268.6 L907 247.9 L933 226.9 L960 205.6 L987 183.9 L1013 161.9 L1040 139.6 L1067 117.1 L1093 94.3 L1120 71.3 L1147 48.2 L1173 24.9 L1200 1.4 L1227 -22.1 L1253 -45.8 L1280 -69.5 L1307 -93.3 L1333 -117.2 L1360 -141.0 L1387 -164.9 L1413 -188.7 L1440 -212.5 L1467 -236.3 L1493 -260.1 L1520 -283.8 L1547 -307.5 L1573 -331.0 L1600 -354.6" opacity="0.63" style="--i:34"/><path pathLength="1" d="M0 631.1 L27 631.4 L53 630.5 L80 628.8 L107 626.1 L133 622.7 L160 618.6 L187 613.7 L213 608.1 L240 601.8 L267 594.8 L293 587.1 L320 578.7 L347 569.6 L373 559.9 L400 549.5 L427 538.4 L453 526.7 L480 514.4 L507 501.4 L533 487.8 L560 473.6 L587 458.8 L613 443.4 L640 427.4 L667 410.8 L693 393.7 L720 376.1 L747 358.0 L773 339.4 L800 320.2 L827 300.7 L853 280.7 L880 260.3 L907 239.5 L933 218.3 L960 196.8 L987 174.9 L1013 152.8 L1040 130.4 L1067 107.7 L1093 84.8 L1120 61.7 L1147 38.5 L1173 15.0 L1200 -8.5 L1227 -32.2 L1253 -56.0 L1280 -79.8 L1307 -103.7 L1333 -127.7 L1360 -151.6 L1387 -175.6 L1413 -199.6 L1440 -223.5 L1467 -247.4 L1493 -271.3 L1520 -295.1 L1547 -318.9 L1573 -342.6 L1600 -366.3" opacity="0.59" style="--i:35"/><path pathLength="1" d="M0 627.4 L27 627.7 L53 626.8 L80 624.9 L107 622.3 L133 618.8 L160 614.5 L187 609.5 L213 603.8 L240 597.4 L267 590.2 L293 582.4 L320 573.9 L347 564.7 L373 554.8 L400 544.2 L427 533.0 L453 521.2 L480 508.6 L507 495.5 L533 481.7 L560 467.3 L587 452.3 L613 436.8 L640 420.6 L667 403.9 L693 386.6 L720 368.8 L747 350.5 L773 331.7 L800 312.4 L827 292.7 L853 272.5 L880 252.0 L907 231.0 L933 209.7 L960 188.0 L987 166.0 L1013 143.8 L1040 121.2 L1067 98.4 L1093 75.4 L1120 52.2 L1147 28.8 L1173 5.2 L1200 -18.5 L1227 -42.3 L1253 -66.1 L1280 -90.1 L1307 -114.1 L1333 -138.2 L1360 -162.2 L1387 -186.3 L1413 -210.4 L1440 -234.4 L1467 -258.4 L1493 -282.4 L1520 -306.4 L1547 -330.3 L1573 -354.1 L1600 -377.9" opacity="0.56" style="--i:36"/><path pathLength="1" d="M0 623.7 L27 624.0 L53 623.0 L80 621.1 L107 618.4 L133 614.8 L160 610.5 L187 605.4 L213 599.5 L240 593.0 L267 585.7 L293 577.7 L320 569.1 L347 559.7 L373 549.7 L400 539.0 L427 527.6 L453 515.6 L480 502.9 L507 489.6 L533 475.6 L560 461.1 L587 445.9 L613 430.2 L640 413.8 L667 396.9 L693 379.5 L720 361.5 L747 343.0 L773 324.1 L800 304.6 L827 284.7 L853 264.4 L880 243.7 L907 222.6 L933 201.1 L960 179.3 L987 157.2 L1013 134.8 L1040 112.1 L1067 89.1 L1093 66.0 L1120 42.6 L1147 19.1 L1173 -4.5 L1200 -28.3 L1227 -52.3 L1253 -76.3 L1280 -100.3 L1307 -124.4 L1333 -148.6 L1360 -172.8 L1387 -197.0 L1413 -221.1 L1440 -245.3 L1467 -269.4 L1493 -293.5 L1520 -317.6 L1547 -341.6 L1573 -365.6 L1600 -389.5" opacity="0.52" style="--i:37"/><path pathLength="1" d="M0 620.1 L27 620.3 L53 619.3 L80 617.3 L107 614.5 L133 610.8 L160 606.4 L187 601.2 L213 595.2 L240 588.5 L267 581.2 L293 573.0 L320 564.2 L347 554.7 L373 544.6 L400 533.7 L427 522.2 L453 510.0 L480 497.1 L507 483.7 L533 469.5 L560 454.8 L587 439.5 L613 423.5 L640 407.0 L667 390.0 L693 372.4 L720 354.2 L747 335.6 L773 316.4 L800 296.8 L827 276.8 L853 256.3 L880 235.4 L907 214.2 L933 192.6 L960 170.6 L987 148.3 L1013 125.8 L1040 103.0 L1067 79.9 L1093 56.6 L1120 33.2 L1147 9.5 L1173 -14.3 L1200 -38.2 L1227 -62.2 L1253 -86.3 L1280 -110.5 L1307 -134.7 L1333 -159.0 L1360 -183.3 L1387 -207.6 L1413 -231.8 L1440 -256.1 L1467 -280.4 L1493 -304.6 L1520 -328.7 L1547 -352.9 L1573 -377.0 L1600 -401.0" opacity="0.48" style="--i:38"/><path pathLength="1" d="M0 616.4 L27 616.5 L53 615.5 L80 613.4 L107 610.5 L133 606.8 L160 602.3 L187 597.0 L213 590.9 L240 584.1 L267 576.6 L293 568.4 L320 559.4 L347 549.8 L373 539.4 L400 528.4 L427 516.7 L453 504.4 L480 491.4 L507 477.7 L533 463.4 L560 448.5 L587 433.0 L613 416.9 L640 400.3 L667 383.0 L693 365.2 L720 346.9 L747 328.1 L773 308.8 L800 289.1 L827 268.9 L853 248.2 L880 227.2 L907 205.8 L933 184.0 L960 161.9 L987 139.5 L1013 116.8 L1040 93.9 L1067 70.7 L1093 47.3 L1120 23.7 L1147 -0.0 L1173 -23.9 L1200 -48.0 L1227 -72.1 L1253 -96.3 L1280 -120.6 L1307 -144.9 L1333 -169.3 L1360 -193.7 L1387 -218.1 L1413 -242.5 L1440 -266.9 L1467 -291.2 L1493 -315.6 L1520 -339.9 L1547 -364.1 L1573 -388.3 L1600 -412.5" opacity="0.43" style="--i:39"/><path pathLength="1" d="M0 612.7 L27 612.8 L53 611.7 L80 609.6 L107 606.6 L133 602.8 L160 598.2 L187 592.7 L213 586.6 L240 579.7 L267 572.0 L293 563.6 L320 554.6 L347 544.8 L373 534.3 L400 523.1 L427 511.3 L453 498.8 L480 485.6 L507 471.8 L533 457.3 L560 442.3 L587 426.6 L613 410.3 L640 393.5 L667 376.1 L693 358.1 L720 339.7 L747 320.7 L773 301.2 L800 281.3 L827 260.9 L853 240.2 L880 219.0 L907 197.4 L933 175.5 L960 153.3 L987 130.7 L1013 107.9 L1040 84.8 L1067 61.5 L1093 38.0 L1120 14.3 L1147 -9.6 L1173 -33.6 L1200 -57.7 L1227 -82.0 L1253 -106.3 L1280 -130.7 L1307 -155.1 L1333 -179.6 L1360 -204.1 L1387 -228.6 L1413 -253.1 L1440 -277.6 L1467 -302.1 L1493 -326.5 L1520 -350.9 L1547 -375.3 L1573 -399.7 L1600 -424.0" opacity="0.39" style="--i:40"/><path pathLength="1" d="M0 608.9 L27 609.0 L53 607.9 L80 605.7 L107 602.7 L133 598.7 L160 594.0 L187 588.5 L213 582.2 L240 575.2 L267 567.4 L293 558.9 L320 549.7 L347 539.8 L373 529.1 L400 517.8 L427 505.8 L453 493.1 L480 479.8 L507 465.8 L533 451.2 L560 436.0 L587 420.1 L613 403.7 L640 386.7 L667 369.1 L693 351.0 L720 332.4 L747 313.2 L773 293.6 L800 273.5 L827 253.0 L853 232.1 L880 210.8 L907 189.1 L933 167.0 L960 144.6 L987 122.0 L1013 99.0 L1040 75.8 L1067 52.4 L1093 28.8 L1120 4.9 L1147 -19.1 L1173 -43.2 L1200 -67.4 L1227 -91.8 L1253 -116.2 L1280 -140.7 L1307 -165.2 L1333 -189.8 L1360 -214.4 L1387 -239.0 L1413 -263.6 L1440 -288.2 L1467 -312.8 L1493 -337.4 L1520 -361.9 L1547 -386.5 L1573 -410.9 L1600 -435.4" opacity="0.35" style="--i:41"/></g><g class="glint"><path pathLength="1" d="M0 742.5 L27 743.5 L53 743.7 L80 743.5 L107 742.7 L133 741.6 L160 740.0 L187 738.0 L213 735.6 L240 732.8 L267 729.6 L293 726.0 L320 721.9 L347 717.4 L373 712.5 L400 707.2 L427 701.4 L453 695.1 L480 688.4 L507 681.2 L533 673.6 L560 665.4 L587 656.8 L613 647.7 L640 638.1 L667 628.0 L693 617.3 L720 606.2 L747 594.6 L773 582.5 L800 569.9 L827 556.8 L853 543.3 L880 529.3 L907 514.8 L933 499.8 L960 484.4 L987 468.6 L1013 452.4 L1040 435.8 L1067 418.8 L1093 401.5 L1120 383.8 L1147 365.8 L1173 347.5 L1200 328.9 L1227 310.1 L1253 291.0 L1280 271.8 L1307 252.4 L1333 232.8 L1360 213.1 L1387 193.3 L1413 173.4 L1440 153.4 L1467 133.5 L1493 113.5 L1520 93.5 L1547 73.6 L1573 53.8 L1600 34.0" style="--i:0"/><path pathLength="1" d="M0 725.7 L27 726.6 L53 726.8 L80 726.4 L107 725.4 L133 724.0 L160 722.1 L187 719.7 L213 716.8 L240 713.6 L267 709.8 L293 705.6 L320 700.9 L347 695.7 L373 690.1 L400 684.0 L427 677.4 L453 670.3 L480 662.7 L507 654.6 L533 646.0 L560 636.9 L587 627.2 L613 617.1 L640 606.4 L667 595.2 L693 583.5 L720 571.2 L747 558.5 L773 545.3 L800 531.5 L827 517.3 L853 502.6 L880 487.4 L907 471.8 L933 455.7 L960 439.2 L987 422.2 L1013 404.9 L1040 387.2 L1067 369.1 L1093 350.7 L1120 332.0 L1147 313.0 L1173 293.7 L1200 274.2 L1227 254.4 L1253 234.4 L1280 214.3 L1307 194.0 L1333 173.6 L1360 153.1 L1387 132.5 L1413 111.8 L1440 91.1 L1467 70.4 L1493 49.8 L1520 29.1 L1547 8.5 L1573 -12.0 L1600 -32.4" style="--i:1"/><path pathLength="1" d="M0 708.7 L27 709.6 L53 709.6 L80 709.0 L107 707.8 L133 706.0 L160 703.8 L187 701.0 L213 697.7 L240 693.9 L267 689.5 L293 684.7 L320 679.4 L347 673.5 L373 667.1 L400 660.3 L427 652.8 L453 644.9 L480 636.4 L507 627.4 L533 617.8 L560 607.7 L587 597.0 L613 585.8 L640 574.1 L667 561.9 L693 549.1 L720 535.8 L747 521.9 L773 507.6 L800 492.7 L827 477.4 L853 461.6 L880 445.3 L907 428.6 L933 411.4 L960 393.8 L987 375.8 L1013 357.5 L1040 338.7 L1067 319.7 L1093 300.3 L1120 280.6 L1147 260.6 L1173 240.4 L1200 220.0 L1227 199.4 L1253 178.6 L1280 157.6 L1307 136.5 L1333 115.3 L1360 94.0 L1387 72.7 L1413 51.4 L1440 30.0 L1467 8.6 L1493 -12.7 L1520 -34.0 L1547 -55.2 L1573 -76.3 L1600 -97.3" style="--i:2"/><path pathLength="1" d="M0 691.5 L27 692.3 L53 692.2 L80 691.3 L107 689.8 L133 687.8 L160 685.1 L187 681.9 L213 678.1 L240 673.7 L267 668.8 L293 663.3 L320 657.3 L347 650.8 L373 643.6 L400 635.9 L427 627.7 L453 618.9 L480 609.5 L507 599.5 L533 589.0 L560 577.9 L587 566.3 L613 554.1 L640 541.4 L667 528.1 L693 514.2 L720 499.9 L747 485.0 L773 469.6 L800 453.7 L827 437.3 L853 420.4 L880 403.1 L907 385.3 L933 367.1 L960 348.5 L987 329.6 L1013 310.2 L1040 290.5 L1067 270.5 L1093 250.2 L1120 229.7 L1147 208.8 L1173 187.8 L1200 166.5 L1227 145.1 L1253 123.5 L1280 101.8 L1307 80.0 L1333 58.1 L1360 36.1 L1387 14.1 L1413 -7.9 L1440 -29.9 L1467 -51.8 L1493 -73.8 L1520 -95.6 L1547 -117.4 L1573 -139.1 L1600 -160.7" style="--i:3"/><path pathLength="1" d="M0 674.0 L27 674.7 L53 674.4 L80 673.3 L107 671.5 L133 669.1 L160 666.0 L187 662.3 L213 658.0 L240 653.1 L267 647.6 L293 641.5 L320 634.8 L347 627.5 L373 619.6 L400 611.1 L427 602.0 L453 592.3 L480 582.0 L507 571.2 L533 559.7 L560 547.7 L587 535.1 L613 521.9 L640 508.2 L667 493.9 L693 479.0 L720 463.7 L747 447.7 L773 431.3 L800 414.4 L827 397.0 L853 379.2 L880 360.9 L907 342.1 L933 323.0 L960 303.4 L987 283.6 L1013 263.3 L1040 242.7 L1067 221.9 L1093 200.7 L1120 179.3 L1147 157.7 L1173 135.9 L1200 113.9 L1227 91.7 L1253 69.4 L1280 47.0 L1307 24.5 L1333 2.0 L1360 -20.6 L1387 -43.2 L1413 -65.8 L1440 -88.4 L1467 -111.0 L1493 -133.5 L1520 -155.9 L1547 -178.3 L1573 -200.6 L1600 -222.8" style="--i:4"/><path pathLength="1" d="M0 656.3 L27 656.9 L53 656.3 L80 655.0 L107 652.9 L133 650.1 L160 646.5 L187 642.4 L213 637.5 L240 632.0 L267 625.9 L293 619.1 L320 611.7 L347 603.7 L373 595.0 L400 585.7 L427 575.8 L453 565.3 L480 554.1 L507 542.4 L533 530.0 L560 517.1 L587 503.5 L613 489.4 L640 474.7 L667 459.4 L693 443.6 L720 427.2 L747 410.4 L773 393.0 L800 375.1 L827 356.8 L853 338.0 L880 318.8 L907 299.1 L933 279.1 L960 258.7 L987 237.9 L1013 216.9 L1040 195.5 L1067 173.8 L1093 151.9 L1120 129.7 L1147 107.4 L1173 84.9 L1200 62.2 L1227 39.3 L1253 16.4 L1280 -6.6 L1307 -29.8 L1333 -52.9 L1360 -76.1 L1387 -99.3 L1413 -122.5 L1440 -145.6 L1467 -168.8 L1493 -191.8 L1520 -214.9 L1547 -237.8 L1573 -260.7 L1600 -283.5" style="--i:5"/><path pathLength="1" d="M0 638.3 L27 638.7 L53 638.0 L80 636.3 L107 633.9 L133 630.6 L160 626.7 L187 622.0 L213 616.6 L240 610.5 L267 603.7 L293 596.3 L320 588.2 L347 579.4 L373 570.0 L400 559.9 L427 549.2 L453 537.8 L480 525.8 L507 513.2 L533 499.9 L560 486.1 L587 471.6 L613 456.6 L640 440.9 L667 424.7 L693 408.0 L720 390.7 L747 372.9 L773 354.7 L800 335.9 L827 316.7 L853 297.0 L880 276.9 L907 256.4 L933 235.6 L960 214.4 L987 192.8 L1013 171.0 L1040 148.8 L1067 126.5 L1093 103.8 L1120 81.0 L1147 58.0 L1173 34.8 L1200 11.5 L1227 -12.0 L1253 -35.5 L1280 -59.2 L1307 -82.8 L1333 -106.6 L1360 -130.3 L1387 -154.1 L1413 -177.8 L1440 -201.5 L1467 -225.2 L1493 -248.9 L1520 -272.4 L1547 -296.0 L1573 -319.4 L1600 -342.8" style="--i:6"/><path pathLength="1" d="M0 620.1 L27 620.3 L53 619.3 L80 617.3 L107 614.5 L133 610.8 L160 606.4 L187 601.2 L213 595.2 L240 588.5 L267 581.2 L293 573.0 L320 564.2 L347 554.7 L373 544.6 L400 533.7 L427 522.2 L453 510.0 L480 497.1 L507 483.7 L533 469.5 L560 454.8 L587 439.5 L613 423.5 L640 407.0 L667 390.0 L693 372.4 L720 354.2 L747 335.6 L773 316.4 L800 296.8 L827 276.8 L853 256.3 L880 235.4 L907 214.2 L933 192.6 L960 170.6 L987 148.3 L1013 125.8 L1040 103.0 L1067 79.9 L1093 56.6 L1120 33.2 L1147 9.5 L1173 -14.3 L1200 -38.2 L1227 -62.2 L1253 -86.3 L1280 -110.5 L1307 -134.7 L1333 -159.0 L1360 -183.3 L1387 -207.6 L1413 -231.8 L1440 -256.1 L1467 -280.4 L1493 -304.6 L1520 -328.7 L1547 -352.9 L1573 -377.0 L1600 -401.0" style="--i:7"/></g></svg>
+  <div class="col">
+    <div class="grid">
+      <div class="say">
+        <a class="pill" href="#download">Aktuelle Version <code>1.10.2</code><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+        <h1>Büro und Baustelle digital führen</h1>
+        <p class="sub">Zeiterfassung, Bautagesbericht und Projekte für <b>GaLaBau</b>, <b>Bau</b> und <b>Handwerk</b>. Auf Ihrem eigenen Rechner.</p>
+        <div class="acts"><a class="btn blue lg" href="#anmelden">Online anmelden<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a class="btn light lg" href="#download">Programm herunterladen</a></div>
+      </div>
+      <div class="stage" id="buehne">
+        <div class="window"><div class="bar"><i></i><i></i><i></i><span>Betriebsportal · Übersicht</span></div><img src="img/uebersicht.png" width="2560" height="1600" alt="Übersicht im Büro: offene Aufgaben, Meldungen von den Baustellen, anstehende Termine"></div>
+        <div class="floater"><img src="img/handy-start.png" width="1170" height="2532" alt="Startseite am Handy: eingestempelt, darunter Foto aufnehmen und Tagesbericht"></div>
+      </div>
+    </div>
   </div>
-</div></section>
+</div>
 
-<section id="branchen" style="padding-top:0"><div class="wrap">
-  <div class="h"><h2>Software für Ihre Branche</h2></div>
-  <div class="tabs" role="tablist">
-    <button role="tab" aria-selected="true" data-pane="p1">GaLaBau</button><button role="tab" aria-selected="false" data-pane="p2">Bau &amp; Tiefbau</button><button role="tab" aria-selected="false" data-pane="p3">Handwerk</button><button role="tab" aria-selected="false" data-pane="p4">Dienstleister</button>
-  </div>
-  <div class="pane" id="p1"><div class="pic"><img src="img/kachel-buero.jpg" alt="Übersicht im Büro" width="800" height="600"></div><div><h3>Garten- &amp; Landschaftsbau</h3><ul class="sq"><li>Stunden je Baustelle</li><li>Fotos vom Baufortschritt</li><li>Tagesbericht mit Material und Maschinen</li><li>Einsatzplanung der Kolonnen</li><li>Urlaub und Krankmeldung</li></ul><a class="btn" href="#funktionen">Mehr erfahren</a></div></div>
-  <div class="pane" id="p2" hidden><div class="pic"><img src="img/kachel-doku.jpg" alt="Bautagebuch je Tag" width="800" height="600" loading="lazy"></div><div><h3>Bau &amp; Tiefbau</h3><ul class="sq"><li>Bautagebuch mit Wetter und Personal</li><li>Fotos mit Uhrzeit und Standort</li><li>Unterschrift des Auftraggebers</li><li>Mappen für Pläne und Abnahmen</li><li>Stunden für die Nachkalkulation</li></ul><a class="btn" href="#funktionen">Mehr erfahren</a></div></div>
-  <div class="pane" id="p3" hidden><div class="pic"><img src="img/kachel-kalender.jpg" alt="Kalender mit Terminen und Abwesenheiten" width="800" height="600" loading="lazy"></div><div><h3>Handwerk</h3><ul class="sq"><li>Aufträge mit allen Unterlagen</li><li>Termine und Einsatzorte je Mitarbeiter</li><li>Zeiterfassung per QR-Code</li><li>Aufgaben mit Fälligkeit</li><li>Nachrichten an das ganze Team</li></ul><a class="btn" href="#funktionen">Mehr erfahren</a></div></div>
-  <div class="pane" id="p4" hidden><div class="pic"><img src="img/kachel-qr.jpg" alt="QR-Codes zum Stempeln je Einsatzort" width="800" height="600" loading="lazy"></div><div><h3>Dienstleister</h3><ul class="sq"><li>QR-Code je Objekt oder Fahrzeug</li><li>Nachweis: wer war wann wo</li><li>Stundenkonto und Überstunden</li><li>Foto-Nachweise mit Beschreibung</li><li>Monatsauswertung für das Lohnbüro</li></ul><a class="btn" href="#funktionen">Mehr erfahren</a></div></div>
-</div></section>
-
-<div class="band"><div class="wrap">
-  <div class="h" style="margin-bottom:0"><h2>Warum Betriebsportal?</h2><p>Entwickelt in einem Garten- und Landschaftsbaubetrieb, der es selbst jeden Tag einsetzt. Kein Baukasten und keine Schulung: Das Programm ist fertig, Sie legen Mitarbeiter und Projekte an und arbeiten.</p></div>
-  <div class="facts">
-    <div class="fact"><small>Einrichtung</small><b>10 Min.</b><span>bis zum ersten Stempeln</span></div>
-    <div class="fact"><small>Ein Programm</small><b>1</b><span>für Büro und Baustelle</span></div>
-    <div class="fact"><small>Ihre Daten</small><b>100 %</b><span>auf Ihrem eigenen Rechner</span></div>
-    <div class="fact"><small>Sicherung</small><b>60 Min.</b><span>alle 60 Minuten automatisch</span></div>
+<div class="band"><div class="col">
+  <div class="stats">
+    <div><b>10 Min.</b><span>bis zum ersten Stempeln</span></div>
+    <div><b>1</b><span>Programm für Büro und Baustelle</span></div>
+    <div><b>Alle</b><span>Daten auf Ihrem eigenen Rechner</span></div>
+    <div><b>60 Min.</b><span>Abstand der automatischen Sicherung</span></div>
   </div>
 </div></div>
 
-<section><div class="wrap call">
-  <div><h2>Bereit für den Alltag ohne Stundenzettel?</h2><p>Laden Sie das Programm herunter und richten Sie es selbst ein. Wenn Sie Unterstützung möchten, begleiten wir Sie dabei.</p><a class="btn lg" href="#download">Jetzt herunterladen</a></div>
-  <div class="pic"><img src="img/buero-uebersicht.jpg" alt="Betriebsportal im Büro: Aufgaben, Termine und Neues von den Baustellen" width="1440" height="900" loading="lazy"></div>
-</div></section>
-
-<section id="funktionen" style="padding-top:0"><div class="wrap">
-  <div class="h"><h2>Funktionen im Überblick</h2><p>Alles, was zwischen Büro und Baustelle täglich anfällt – in einem Programm, das am Computer und am Handy läuft.</p></div>
-  <div class="fn">
-    <div><h3>Zeiterfassung per QR-Code</h3><p>Code ausdrucken und an die Tür hängen. Morgens scannen, abends in der App ausstempeln.</p></div>
-    <div><h3>Stundenkonto &amp; Urlaub</h3><p>Überstunden, gesetzliche Pausen und Feiertage je Bundesland. Urlaubsantrag und Krankmeldung digital.</p></div>
-    <div><h3>Bautagesbericht</h3><p>Personal aus den Stempelzeiten, Maschinen, Material, Wetter und Unterschrift – als PDF mit Fotos.</p></div>
-    <div><h3>Foto-Dokumentation</h3><p>Mehrere Fotos am Stück. Beschreibung, Uhrzeit, Standort und Name werden festgehalten.</p></div>
-    <div><h3>Spracheingabe mit Übersetzung</h3><p>Mitarbeiter sprechen in ihrer Sprache ein. Im Bericht steht der Text auf Deutsch, das Original darunter.</p></div>
-    <div><h3>Projekte &amp; Unterlagen</h3><p>Lieferscheine, Rechnungen, Pläne und Aufgaben je Projekt. PDF und Bilder öffnen direkt im Programm.</p></div>
-    <div><h3>Kalender &amp; Einsatzplanung</h3><p>Das Büro trägt ein, wer wann wo ist. Jeder sieht seine Termine und freien Tage.</p></div>
-    <div><h3>Nachrichten</h3><p>An alle oder an Einzelne, mit Anhang. Am Computer erscheint eine Meldung mit Ton.</p></div>
-    <div><h3>Eigener Baustellen-Bereich</h3><p>Mitarbeiter draußen sehen nur, was sie brauchen – keine Rechnungen, keine Kundendaten.</p></div>
-  </div>
-</div></section>
-
-<section id="vorteile" style="padding-top:0"><div class="wrap">
-  <div class="h"><h2>Ihre Vorteile mit dem Betriebsportal</h2></div>
+<div class="band" id="alltag"><div class="col"><div class="pad">
+  <span class="label">So läuft ein Tag</span>
+  <div class="head"><div><h2>Was draußen passiert, steht im Büro</h2><p>Ihre Mitarbeiter <b>stempeln per QR-Code</b>, fotografieren die Baustelle und geben den <b>Tagesbericht am Handy</b> ab. Niemand trägt etwas doppelt ein.</p></div><a class="btn dark" href="#anmelden">Online anmelden<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div>
   <div class="cards">
-    <div class="card"><h3>Ihre Daten bleiben bei Ihnen</h3><p>Das Portal läuft auf Ihrem eigenen Computer oder Server – nicht in einer fremden Cloud.</p></div>
-    <div class="card"><h3>In Minuten eingerichtet</h3><p>Herunterladen, Hauptrechner wählen, Konto anlegen. Ohne Techniker und ohne Vorkenntnisse.</p></div>
-    <div class="card"><h3>Durchgängig statt Insellösung</h3><p>Zeiten, Fotos, Berichte und Projekte hängen zusammen und müssen nicht doppelt erfasst werden.</p></div>
-    <div class="card"><h3>Aus der Praxis entwickelt</h3><p>Entstanden im eigenen Betrieb und orientiert an echten Abläufen im Büro und auf der Baustelle.</p></div>
-    <div class="card"><h3>Immer aktuell</h3><p>Neue Funktionen und Korrekturen kommen als Update von selbst auf alle Geräte.</p></div>
-    <div class="card"><h3>Sicher bei Ausfall</h3><p>Stündliche Sicherung, zusätzlich als normale Ordner und Tabellen – lesbar auch ohne das Programm.</p></div>
+    <article class="cardx"><div class="art"><img class="ph" src="img/handy-zeit.png" width="1170" height="1314" alt="Zeiterfassung am Handy: eingestempelt seit 7:02 Uhr auf der Baustelle Garten Familie Sommer" loading="lazy"></div><div class="txt"><span class="mono">7:00 · Am Tor</span><h3>Einstempeln per QR-Code</h3><p>Der Code hängt an der Tür oder im Fahrzeug. Hat jede Baustelle ihren eigenen Code, landen die Stunden direkt beim richtigen Projekt.</p></div></article>
+    <article class="cardx"><div class="art"><img class="ph" src="img/handy-bericht.png" width="1170" height="1176" alt="Tagesbericht am Handy, Schritt „Wer war da?“ mit Personen und Stunden" loading="lazy"></div><div class="txt"><span class="mono">12:30 · Auf der Baustelle</span><h3>Foto und Tagesbericht</h3><p>Wer da war, Maschinen, Material. Einsprechen statt tippen, auch in der eigenen Sprache; im Bericht steht der Text auf Deutsch.</p></div></article>
+    <article class="cardx"><div class="art"><img class="wd" src="img/neuigkeiten.png" width="1200" height="1308" alt="Neuigkeiten im Büro: zwei Tagesberichte vom Vorarbeiter, Rechnungen zur Prüfung, eine neue Nachricht" loading="lazy"></div><div class="txt"><span class="mono">16:00 · Im Büro</span><h3>Das Büro weiß Bescheid</h3><p>Derselbe Tagesbericht steht kurz darauf in den Neuigkeiten des Büros, neben Urlaubsanträgen und Rechnungen.</p></div></article>
+    <article class="cardx"><div class="art"><img class="wd" src="img/diagramm.png" width="1050" height="1056" alt="Einnahmen und Ausgaben je Monat mit Summen und Ergebnis" loading="lazy"></div><div class="txt"><span class="mono">Monatsende</span><h3>Stunden und Zahlen stehen</h3><p>Stundenkonten mit Pausen und Feiertagen, Einkauf je Projekt, Einnahmen und Ausgaben je Monat.</p></div></article>
   </div>
-</div></section>
+  <p class="fine-note">Die Bildschirme zeigen das Programm mit Beispieldaten.</p>
+</div></div></div>
 
-<section id="start" style="padding-top:0"><div class="wrap">
-  <div class="h"><h2>So richten Sie das Betriebsportal ein</h2><p>Ein Computer im Büro wird der Hauptrechner. Mehr braucht es für den Start nicht.</p></div>
-  <div class="steps">
-    <div class="step"><h3>Herunterladen und installieren</h3><p>Datei öffnen – das Programm installiert sich selbst und startet. Eine Lizenznummer ist nicht nötig.</p></div>
-    <div class="step"><h3>Hauptrechner festlegen</h3><p>Auf einem Büro-Computer „Das ist der Hauptrechner“ wählen und Ihr Administrator-Konto anlegen.</p></div>
-    <div class="step"><h3>Mitarbeiter einladen</h3><p>Weitere Computer finden den Hauptrechner im Netzwerk von selbst. Mitarbeiter erhalten eine Einladung per WhatsApp oder E-Mail.</p></div>
+<div class="band vs" id="vorteile"><div class="col">
+  <div class="row"><h2>Mit Stundenzetteln</h2><ul>
+    <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Zeiten, Fotos und Berichte liegen an verschiedenen Stellen</li>
+    <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Stunden werden im Büro noch einmal abgetippt</li>
+    <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Was auf der Baustelle war, erfährt das Büro erst auf Nachfrage</li>
+  </ul></div>
+  <div class="vsline">statt</div>
+  <div class="row on"><h2>Mit dem Betriebsportal</h2><ul>
+    <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Ihre Daten bleiben bei Ihnen: auf Ihrem eigenen Computer oder Server, nicht in einer fremden Cloud</li>
+    <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>In Minuten eingerichtet, ohne Techniker und ohne Vorkenntnisse</li>
+    <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Zeiten, Fotos, Berichte und Projekte hängen zusammen und werden nicht doppelt erfasst</li>
+    <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Neue Funktionen und Korrekturen kommen als Update von selbst auf alle Geräte</li>
+    <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Stündliche Sicherung, zusätzlich als normale Ordner und Tabellen, lesbar auch ohne das Programm</li>
+  </ul></div>
+</div></div>
+
+<div class="band" id="funktionen"><div class="col"><div class="pad">
+  <span class="label">Funktionen</span>
+  <div class="head"><div><h2>Alles, was zwischen Büro und Baustelle anfällt</h2><p>Ein Programm, das am Computer und am Handy läuft. Entwickelt in einem <b>Garten- und Landschaftsbaubetrieb</b>, der es selbst jeden Tag einsetzt.</p></div></div>
+  <div class="feat">
+    <div class="f big"><div class="art"><img src="img/projekt.png" width="2560" height="1600" alt="Projekt-Seite mit Kunde, Fortschritt, Einkauf, Abrechnung und Stunden" loading="lazy"></div><div class="txt"><h3>Projekte und Unterlagen</h3><p>Lieferscheine, Rechnungen, Pläne und Aufgaben je Projekt. PDF und Bilder öffnen direkt im Programm.</p></div></div>
+    <div class="f"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h3v3M20 14v6h-6M17 20v-1"/></svg><h3>Zeiterfassung per QR-Code</h3><p>Code ausdrucken und an die Tür hängen. Morgens scannen, abends in der App ausstempeln.</p></div>
+    <div class="f"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.500" y="3.500" width="13" height="17" rx="1.500"/><path d="M9 8h6M9 12h6M9 16h3"/></svg><h3>Bautagesbericht</h3><p>Personal aus den Stempelzeiten, Maschinen, Material, Wetter und Unterschrift, als PDF mit Fotos.</p></div>
+    <div class="f"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.500A1.500 1.500 0 0 1 5.500 7H8l1.500-2h5L16 7h2.500A1.500 1.500 0 0 1 20 8.500v9a1.500 1.500 0 0 1-1.500 1.500h-13A1.500 1.500 0 0 1 4 17.500z"/><circle cx="12" cy="13" r="3.200"/></svg><h3>Foto-Dokumentation</h3><p>Mehrere Fotos am Stück. Beschreibung, Uhrzeit, Standort und Name werden festgehalten.</p></div>
+    <div class="f"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3.500" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v2.500"/></svg><h3>Spracheingabe mit Übersetzung</h3><p>Mitarbeiter sprechen in ihrer Sprache ein. Im Bericht steht der Text auf Deutsch, das Original darunter.</p></div>
+    <div class="f"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M12 7.500V12l3 2"/></svg><h3>Stundenkonto und Urlaub</h3><p>Überstunden, gesetzliche Pausen und Feiertage je Bundesland. Urlaubsantrag und Krankmeldung digital.</p></div>
+    <div class="f"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5.500" width="16" height="14" rx="2"/><path d="M4 10h16M8.500 3.500v4M15.500 3.500v4"/></svg><h3>Kalender und Einsatzplanung</h3><p>Das Büro trägt ein, wer wann wo ist. Jeder sieht seine Termine und freien Tage.</p></div>
+    <div class="f"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 18.500l1.200-3.600A7 7 0 1 1 9 17.600z"/></svg><h3>Nachrichten</h3><p>An alle oder an Einzelne, mit Anhang. Am Computer erscheint eine Meldung mit Ton.</p></div>
+    <div class="f"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.500l7 2.500v5.500c0 4.200-2.900 7.400-7 9-4.100-1.600-7-4.800-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg><h3>Eigener Baustellen-Bereich</h3><p>Mitarbeiter draußen sehen nur, was sie brauchen: keine Rechnungen, keine Kundendaten.</p></div>
   </div>
-  <p class="note"><b>Zugriff von unterwegs:</b> Im Büro-WLAN funktioniert das Portal sofort, auch am Handy. Sollen Mitarbeiter von der Baustelle oder von zu Hause zugreifen, zieht das Portal auf einen kleinen gemieteten Server um und nimmt Ihre Daten mit. Bei der Einrichtung unterstützen wir Sie.</p>
-</div></section>
+</div></div></div>
 
-<section id="download" style="padding-top:0"><div class="wrap">
-  <div class="h"><h2>Download</h2><p>Dasselbe Programm für den Hauptrechner und für jeden weiteren Arbeitsplatz.</p></div>
+<div class="band" id="branchen"><div class="col"><div class="pad">
+  <span class="label">Branchen</span>
+  <h2>Software für Ihre Branche</h2>
+  <div class="tabs" role="tablist" aria-label="Branchen">
+    <button role="tab" aria-selected="true" data-pane="b1" id="t1">GaLaBau</button><button role="tab" aria-selected="false" data-pane="b2" id="t2">Bau &amp; Tiefbau</button><button role="tab" aria-selected="false" data-pane="b3" id="t3">Handwerk</button><button role="tab" aria-selected="false" data-pane="b4" id="t4">Dienstleister</button>
+  </div>
+  <div class="pane" id="b1" role="tabpanel" aria-labelledby="t1"><div><h3>Garten- und Landschaftsbau</h3><a class="btn light" href="#anmelden">Online anmelden</a></div><ul><li>Stunden je Baustelle</li><li>Fotos vom Baufortschritt</li><li>Tagesbericht mit Material und Maschinen</li><li>Einsatzplanung der Kolonnen</li><li>Urlaub und Krankmeldung</li></ul></div>
+  <div class="pane" id="b2" role="tabpanel" aria-labelledby="t2" hidden><div><h3>Bau und Tiefbau</h3><a class="btn light" href="#anmelden">Online anmelden</a></div><ul><li>Bautagebuch mit Wetter und Personal</li><li>Fotos mit Uhrzeit und Standort</li><li>Unterschrift des Auftraggebers</li><li>Mappen für Pläne und Abnahmen</li><li>Stunden für die Nachkalkulation</li></ul></div>
+  <div class="pane" id="b3" role="tabpanel" aria-labelledby="t3" hidden><div><h3>Handwerk</h3><a class="btn light" href="#anmelden">Online anmelden</a></div><ul><li>Aufträge mit allen Unterlagen</li><li>Termine und Einsatzorte je Mitarbeiter</li><li>Zeiterfassung per QR-Code</li><li>Aufgaben mit Fälligkeit</li><li>Nachrichten an das ganze Team</li></ul></div>
+  <div class="pane" id="b4" role="tabpanel" aria-labelledby="t4" hidden><div><h3>Dienstleister</h3><a class="btn light" href="#anmelden">Online anmelden</a></div><ul><li>QR-Code je Objekt oder Fahrzeug</li><li>Nachweis: wer war wann wo</li><li>Stundenkonto und Überstunden</li><li>Foto-Nachweise mit Beschreibung</li><li>Monatsauswertung für das Lohnbüro</li></ul></div>
+</div></div></div>
+
+<div class="band" id="preis"><div class="col"><div class="pad center">
+  <span class="mono">Preis</span>
+  <h2>Ein Preis für den ganzen Betrieb</h2>
+  <p class="lead">Kein Baukasten aus Paketen. Sie bekommen das vollständige Programm für Büro und Baustelle.</p>
+  <div class="price">
+    <div class="l"><h3>Betriebsportal, komplett</h3><p class="amount">99 €</p><p class="note">im Monat</p><a class="btn blue lg" href="#anmelden">Online anmelden<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><p class="small">Nach der Anmeldung melden wir uns bei Ihnen und richten das Portal auf Wunsch gemeinsam mit Ihnen ein.</p></div>
+    <div class="r"><h3>Enthalten</h3><ul><li>Zeiterfassung per QR-Code</li><li>Stundenkonto, Urlaub, Krankmeldung</li><li>Bautagesbericht als PDF</li><li>Foto-Dokumentation</li><li>Projekte mit Unterlagen</li><li>Eingangsrechnungen je Projekt</li><li>Kalender und Einsatzplanung</li><li>Nachrichten im Team</li><li>Stündliche Sicherung</li><li>Updates von selbst</li></ul></div>
+  </div>
+</div></div></div>
+
+<div class="band" id="anmelden"><div class="col"><div class="pad">
+  <span class="label">Online anmelden</span>
+  <div class="join">
+    <div><h2>Sagen Sie uns kurz, wer Sie sind</h2><p class="intro">Wir melden uns und klären den Start mit Ihnen.</p>
+      <ol class="steps"><li>Sie füllen die Angaben aus und senden sie ab.</li><li>Wir melden uns bei Ihnen und beantworten Ihre Fragen.</li><li>Sie richten das Programm selbst ein oder gemeinsam mit uns.</li></ol></div>
+    <form class="form" id="anmeldeform" novalidate>
+      <label>Betrieb<input type="text" name="betrieb" autocomplete="organization" required></label>
+      <label>Ihr Name<input type="text" name="name" autocomplete="name" required></label>
+      <label>E-Mail<input type="email" name="email" autocomplete="email" required></label>
+      <label>Telefon (freiwillig)<input type="tel" name="telefon" autocomplete="tel"></label>
+      <label>Branche<select name="branche"><option>Garten- und Landschaftsbau</option><option>Bau und Tiefbau</option><option>Handwerk</option><option>Dienstleister</option><option>Andere</option></select></label>
+      <label>Mitarbeiter<select name="mitarbeiter"><option>1 bis 5</option><option>6 bis 15</option><option>16 bis 40</option><option>mehr als 40</option></select></label>
+      <label class="full">Nachricht (freiwillig)<textarea name="nachricht" rows="3"></textarea></label>
+      <p class="err" id="anmelde-err" role="alert" hidden></p>
+      <div class="done" id="anmelde-ok" role="status" hidden><b>Ihr E-Mail-Programm sollte sich jetzt öffnen.</b>Senden Sie die vorbereitete E-Mail dort ab. Öffnet sich nichts? Schreiben Sie an <a href="mailto:info@loni-galabau.de">info@loni-galabau.de</a> oder rufen Sie an: 06190 9266134.<br><button type="button" class="btn light" id="anmelde-copy">Text kopieren</button></div>
+      <div class="send"><button class="btn blue lg" type="submit">Anmeldung absenden</button><p class="hint">Beim Absenden öffnet sich Ihr E-Mail-Programm mit den ausgefüllten Angaben. Auf dieser Seite wird nichts gespeichert.</p></div>
+    </form>
+  </div>
+</div></div></div>
+
+<div class="band" id="einrichtung"><div class="col"><div class="pad">
+  <span class="label">Einrichtung</span>
+  <div class="head"><div><h2>So richten Sie das Betriebsportal ein</h2><p>Ein Computer im Büro wird der <b>Hauptrechner</b>. Mehr braucht es für den Start nicht.</p></div><a class="btn light" href="#download">Zum Download</a></div>
+  <ol class="how">
+    <li><span class="mono">Schritt 1</span><h3>Herunterladen und installieren</h3><p>Datei öffnen. Das Programm installiert sich selbst und startet. Eine Lizenznummer ist nicht nötig.</p></li>
+    <li><span class="mono">Schritt 2</span><h3>Hauptrechner festlegen</h3><p>Auf einem Büro-Computer „Das ist der Hauptrechner“ wählen und Ihr Administrator-Konto anlegen.</p></li>
+    <li><span class="mono">Schritt 3</span><h3>Mitarbeiter einladen</h3><p>Weitere Computer finden den Hauptrechner im Netzwerk von selbst. Mitarbeiter erhalten eine Einladung per WhatsApp oder E-Mail.</p></li>
+  </ol>
+</div></div></div>
+<div class="band"><div class="col"><div class="note-wrap"><p class="note-box"><b>Zugriff von unterwegs:</b> Im Büro-WLAN funktioniert das Portal sofort, auch am Handy. Sollen Mitarbeiter von der Baustelle oder von zu Hause zugreifen, zieht das Portal auf einen kleinen gemieteten Server um und nimmt Ihre Daten mit. Bei der Einrichtung unterstützen wir Sie.</p></div></div></div>
+
+<div class="band" id="download"><div class="col"><div class="pad">
+  <span class="label">Download</span>
+  <h2>Dasselbe Programm für jeden Arbeitsplatz</h2>
   <div class="dl">
-    <div id="dl-win"><small>Windows 10 und 11</small><h3>Windows</h3><a class="btn lg" href="https://github.com/LoniGalaBauGmbH/betriebsportal-updates/releases/download/v1.10.2/Betriebsportal-Setup-1.10.2.exe"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>Für Windows herunterladen</a>
-      <p class="alt">Zeigt Windows „Der Computer wurde geschützt“? Klicken Sie auf <b>Weitere Informationen</b> und dann auf <b>Trotzdem ausführen</b>. Die Meldung erscheint bei neuen Programmen, bis sie häufig genug installiert wurden.</p></div>
-    <div id="dl-mac"><small>macOS 12 oder neuer</small><h3>Mac</h3><a class="btn lg" href="https://github.com/LoniGalaBauGmbH/betriebsportal-updates/releases/download/v1.10.2/Betriebsportal-Mac-AppleChip-1.10.2.zip"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>Für Mac herunterladen</a>
-      <p class="alt">Für Macs mit Apple-Chip. <a href="https://github.com/LoniGalaBauGmbH/betriebsportal-updates/releases/download/v1.10.2/Betriebsportal-Mac-Intel-1.10.2.zip">Version für ältere Macs mit Intel-Chip</a>. Beim ersten Start mit <b>Rechtsklick → Öffnen</b> starten und einmal bestätigen.</p></div>
+    <div class="dlbox" id="dl-win"><h3>Windows</h3><a class="btn dark" href="https://github.com/LoniGalaBauGmbH/betriebsportal-updates/releases/download/v1.10.2/Betriebsportal-Setup-1.10.2.exe">Für Windows herunterladen</a><p>Für Windows 10 und 11. Zeigt Windows „Der Computer wurde geschützt“? Klicken Sie auf <b>Weitere Informationen</b> und dann auf <b>Trotzdem ausführen</b>. Die Meldung erscheint bei neuen Programmen, bis sie häufig genug installiert wurden.</p></div>
+    <div class="dlbox" id="dl-mac"><h3>Mac</h3><a class="btn dark" href="https://github.com/LoniGalaBauGmbH/betriebsportal-updates/releases/download/v1.10.2/Betriebsportal-Mac-AppleChip-1.10.2.zip">Für Mac herunterladen</a><p>Für macOS 12 oder neuer, Macs mit Apple-Chip. <a href="https://github.com/LoniGalaBauGmbH/betriebsportal-updates/releases/download/v1.10.2/Betriebsportal-Mac-Intel-1.10.2.zip">Version für ältere Macs mit Intel-Chip</a>. Beim ersten Start mit <b>Rechtsklick → Öffnen</b> starten und einmal bestätigen.</p></div>
   </div>
   <p class="ver">Aktuelle Version 1.10.2 · Handy und Tablet: im Browser öffnen und „Zum Startbildschirm hinzufügen“ wählen.</p>
-</div></section>
+</div></div></div>
 
-<section id="fragen" style="padding-top:0"><div class="wrap">
-  <div class="h"><h2>Häufige Fragen</h2></div>
+<div class="band" id="fragen"><div class="col"><div class="pad">
+  <span class="label">Häufige Fragen</span>
   <div class="faq">
-    <details open><summary>Wo liegen unsere Daten?</summary><p>Auf Ihrem Hauptrechner im Büro – nicht bei uns und nicht in einer fremden Cloud. Ziehen Sie später auf einen Server um, mieten Sie ihn selbst; auch dann gehören die Daten Ihnen.</p></details>
-    <details><summary>Brauchen wir einen Server oder ein Netzlaufwerk?</summary><p>Nein. Ein normaler Büro-Computer genügt als Hauptrechner; er sollte während der Arbeitszeit eingeschaltet sein. Die stündliche Sicherung können Sie auf ein Netzlaufwerk, eine USB-Festplatte oder in einen Cloud-Ordner legen.</p></details>
-    <details><summary>Was passiert, wenn der Hauptrechner ausfällt?</summary><p>Das Programm sichert jede Stunde alle Daten und Dateien. Auf einem neuen Computer installieren Sie das Programm und spielen die letzte Sicherung ein. Zusätzlich liegt alles als normale Ordner und Tabellen vor.</p></details>
-    <details><summary>Gibt es eine App für das Handy?</summary><p>Das Portal läuft im Browser jedes Handys und lässt sich wie eine App auf den Startbildschirm legen – ohne App-Store. Kamera-Ansicht, Mikrofon und Standort funktionieren, sobald das Portal über eine sichere Adresse (https) erreichbar ist.</p></details>
-    <details><summary>Wie funktioniert das Stempeln?</summary><p>Sie drucken einen QR-Code aus und hängen ihn an die Tür oder ins Fahrzeug. Der Mitarbeiter scannt ihn morgens mit der Handy-Kamera und ist eingestempelt; ausgestempelt wird per Knopf in der App. Für jede Baustelle kann es einen eigenen Code geben, dann landen die Stunden direkt beim richtigen Projekt.</p></details>
-    <details><summary>Können Mitarbeiter alles sehen?</summary><p>Nein. Sie legen je Person fest, ob sie zum Büro oder zur Baustelle gehört. Baustellen-Konten sehen ihre Zeiten, ihre Termine, Fotos und Tagesberichte – aber keine Rechnungen, Kundenkontakte oder Stunden anderer.</p></details>
-    <details><summary>Was kostet die Übersetzung bei der Spracheingabe?</summary><p>Dafür nutzt das Portal einen KI-Dienst, bei dem Sie ein eigenes Konto anlegen. Eine Aufnahme kostet dort etwa einen Cent. Ohne dieses Konto funktioniert alles andere wie gewohnt.</p></details>
+    <div><h2>Was Betriebe vorher wissen wollen</h2><p class="intro">Fehlt Ihnen eine Funktion, oder möchten Sie Unterstützung bei der Einrichtung? Schreiben Sie uns: <a href="mailto:info@loni-galabau.de">info@loni-galabau.de</a></p></div>
+    <div>
+      <details><summary>Wo liegen unsere Daten?</summary><p>Auf Ihrem Hauptrechner im Büro, nicht bei uns und nicht in einer fremden Cloud. Ziehen Sie später auf einen Server um, mieten Sie ihn selbst; auch dann gehören die Daten Ihnen.</p></details>
+      <details><summary>Brauchen wir einen Server oder ein Netzlaufwerk?</summary><p>Nein. Ein normaler Büro-Computer genügt als Hauptrechner; er sollte während der Arbeitszeit eingeschaltet sein. Die stündliche Sicherung können Sie auf ein Netzlaufwerk, eine USB-Festplatte oder in einen Cloud-Ordner legen.</p></details>
+      <details><summary>Was passiert, wenn der Hauptrechner ausfällt?</summary><p>Das Programm sichert jede Stunde alle Daten und Dateien. Auf einem neuen Computer installieren Sie das Programm und spielen die letzte Sicherung ein. Zusätzlich liegt alles als normale Ordner und Tabellen vor.</p></details>
+      <details><summary>Gibt es eine App für das Handy?</summary><p>Das Portal läuft im Browser jedes Handys und lässt sich wie eine App auf den Startbildschirm legen, ohne App-Store. Kamera-Ansicht, Mikrofon und Standort funktionieren, sobald das Portal über eine sichere Adresse (https) erreichbar ist.</p></details>
+      <details><summary>Wie funktioniert das Stempeln?</summary><p>Sie drucken einen QR-Code aus und hängen ihn an die Tür oder ins Fahrzeug. Der Mitarbeiter scannt ihn morgens mit der Handy-Kamera und ist eingestempelt; ausgestempelt wird per Knopf in der App. Für jede Baustelle kann es einen eigenen Code geben, dann landen die Stunden direkt beim richtigen Projekt.</p></details>
+      <details><summary>Können Mitarbeiter alles sehen?</summary><p>Nein. Sie legen je Person fest, ob sie zum Büro oder zur Baustelle gehört. Baustellen-Konten sehen ihre Zeiten, ihre Termine, Fotos und Tagesberichte, aber keine Rechnungen, Kundenkontakte oder Stunden anderer.</p></details>
+      <details><summary>Was kostet die Übersetzung bei der Spracheingabe?</summary><p>Dafür nutzt das Portal einen KI-Dienst, bei dem Sie ein eigenes Konto anlegen. Eine Aufnahme kostet dort etwa einen Cent. Ohne dieses Konto funktioniert alles andere wie gewohnt.</p></details>
+    </div>
   </div>
-</div></section>
+</div></div></div>
+
+<div class="band end">
+  <img class="waves" src="img/wellen.svg" alt="" aria-hidden="true" loading="lazy">
+  <div class="col"><div class="pad">
+    <h2>Bereit für den Alltag ohne Stundenzettel?</h2>
+    <p>Melden Sie sich online an oder laden Sie das Programm herunter und richten Sie es selbst ein. Wenn Sie Unterstützung möchten, begleiten wir Sie dabei.</p>
+    <div class="acts"><a class="btn blue lg" href="#anmelden">Online anmelden<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a class="btn light lg" href="#download">Programm herunterladen</a></div>
+    <div class="mock" aria-hidden="true"><i class="g"></i><i class="l"></i><i class="m"></i><i class="s"></i></div>
+  </div></div>
+</div>
 </main>
 
-<div class="contact"><div class="wrap">
-  <div><h2>Fragen oder Wünsche?</h2><p>Schreiben Sie uns, wenn Ihnen eine Funktion fehlt oder Sie Unterstützung bei der Einrichtung möchten.</p></div>
-  <a class="btn lg" href="mailto:info@loni-galabau.de">info@loni-galabau.de</a>
-</div></div>
-
-<footer><div class="wrap">
-  <div class="cols">
-    <div><a class="logo" href="#" style="margin-bottom:14px"><i><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.200"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg></i>Betriebsportal</a><p>Software für Büro und Baustelle.</p><p>Ein Produkt der Loni Galabau GmbH.</p></div>
-    <div><h4>Seite</h4><nav><a href="#branchen">Branchen</a><a href="#funktionen">Funktionen</a><a href="#vorteile">Vorteile</a><a href="#start">Einrichtung</a><a href="#download">Download</a></nav></div>
-    <div id="impressum"><h4>Impressum</h4><p>Loni Galabau GmbH<br>Auf der Roos 3<br>65795 Hattersheim am Main</p><p>Vertreten durch: Valon Sinanaj (vertretungsberechtigter Geschäftsführer)</p><p>Telefon: 06190 9266134<br>E-Mail: <a href="mailto:info@loni-galabau.de">info@loni-galabau.de</a></p><p>Eingetragen im Handelsregister · Registergericht: Amtsgericht Frankfurt am Main · HRB 125735</p></div>
-    <div id="datenschutz"><h4>Datenschutz</h4><p>Diese Seite setzt keine Cookies und verwendet keine Analyse- oder Werbedienste. Schriften und Bilder liegen auf dieser Seite selbst und werden nicht von Dritten nachgeladen.</p><p>Die Seite und die Downloads werden über GitHub (GitHub, Inc., USA) ausgeliefert. Dabei verarbeitet GitHub technisch notwendige Daten wie die IP-Adresse.</p></div>
-  </div>
-  <p class="legal">© Loni Galabau GmbH · Verantwortlich im Sinne des Datenschutzes: Anschrift wie im Impressum.</p>
-</div></footer>
+<footer>
+  <div class="col"><div class="pad">
+    <div class="cols">
+      <div><a class="logo" href="#top"><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>betriebsportal</a><p>Software für Büro und Baustelle.<br>Ein Produkt der Loni Galabau GmbH.</p></div>
+      <div><h3>Seite</h3><ul><li><a href="#alltag">So läuft ein Tag</a></li><li><a href="#funktionen">Funktionen</a></li><li><a href="#branchen">Branchen</a></li><li><a href="#preis">Preis</a></li><li><a href="#einrichtung">Einrichtung</a></li><li><a href="#download">Download</a></li></ul></div>
+      <div id="impressum"><h3>Impressum</h3><p>Loni Galabau GmbH<br>Auf der Roos 3<br>65795 Hattersheim am Main<br>Vertreten durch: Valon Sinanaj (vertretungsberechtigter Geschäftsführer)<br>Telefon: 06190 9266134<br>E-Mail: <a href="mailto:info@loni-galabau.de">info@loni-galabau.de</a><br>Eingetragen im Handelsregister · Registergericht: Amtsgericht Frankfurt am Main · HRB 125735</p></div>
+      <div id="datenschutz"><h3>Datenschutz</h3><p>Diese Seite setzt keine Cookies und verwendet keine Analyse- oder Werbedienste. Schriften und Bilder liegen auf dieser Seite selbst und werden nicht von Dritten nachgeladen. Die Angaben aus der Anmeldung werden nicht auf dieser Seite gespeichert, sondern als E-Mail aus Ihrem eigenen E-Mail-Programm an uns gesendet.</p><p class="second">Die Seite und die Downloads werden über GitHub (GitHub, Inc., USA) ausgeliefert. Dabei verarbeitet GitHub technisch notwendige Daten wie die IP-Adresse.</p></div>
+    </div>
+    <p class="fine">© Loni Galabau GmbH · Verantwortlich im Sinne des Datenschutzes: Anschrift wie im Impressum.</p>
+  </div></div>
+</footer>
 
 <script>
 (function(){
   var mac=/Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent);var el=document.getElementById(mac?'dl-mac':'dl-win');if(el)el.classList.add('best');
-  var tabs=document.querySelectorAll('.tabs button');
-  tabs.forEach(function(t){t.addEventListener('click',function(){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);document.getElementById(x.dataset.pane).hidden=!on;});});});
+  var tabs=[].slice.call(document.querySelectorAll('.tabs button'));
+  function pick(t){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.dataset.pane).hidden=!on;});}
+  tabs.forEach(function(t,i){t.tabIndex=i?-1:0;t.addEventListener('click',function(){pick(t);});t.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;e.preventDefault();var n=tabs[(i+d+tabs.length)%tabs.length];pick(n);n.focus();});});
+  var check='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  [].forEach.call(document.querySelectorAll('.pane li,.price li'),function(li){li.insertAdjacentHTML('afterbegin',check);});
+  var mn=document.querySelector('.menu');if(mn)mn.addEventListener('click',function(e){if(e.target.closest('a'))mn.removeAttribute('open');});
+  var f=document.getElementById('anmeldeform'),err=document.getElementById('anmelde-err');
+  f.addEventListener('submit',function(e){e.preventDefault();var d=new FormData(f),g=function(k){return String(d.get(k)||'').trim();};
+    var miss=!g('betrieb')?'betrieb':!g('name')?'name':!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(g('email'))?'email':'';
+    [].forEach.call(f.elements,function(x){x.removeAttribute&&x.removeAttribute('aria-invalid');});
+    if(miss){f.elements[miss].setAttribute('aria-invalid','true');err.textContent=miss==='email'?'Bitte geben Sie eine gültige E-Mail-Adresse an, damit wir Ihnen antworten können.':'Bitte tragen Sie Betrieb und Namen ein.';err.hidden=false;f.elements[miss].focus();return;}
+    err.hidden=true;
+    var body=['Anmeldung zum Betriebsportal','','Betrieb: '+g('betrieb'),'Name: '+g('name'),'E-Mail: '+g('email'),'Telefon: '+(g('telefon')||'–'),'Branche: '+g('branche'),'Mitarbeiter: '+g('mitarbeiter'),'','Nachricht:',g('nachricht')||'–'].join('\n');
+    window.location.href='mailto:info@loni-galabau.de?subject='+encodeURIComponent('Anmeldung Betriebsportal: '+g('betrieb'))+'&body='+encodeURIComponent(body);
+    var ok=document.getElementById('anmelde-ok'),cp=document.getElementById('anmelde-copy');ok.hidden=false;
+    cp.onclick=function(){var done=function(){cp.textContent='Kopiert';};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(body).then(done,function(){});else{var ta=document.createElement('textarea');ta.value=body;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(_){}ta.remove();}};});
+})();
+</script>
+<script>
+(function(){
+  var R=document.documentElement,top=document.getElementById('top');
+  var ok=window.matchMedia('(prefers-reduced-motion:no-preference)').matches&&'IntersectionObserver' in window;
+  function onScroll(){top.classList.toggle('scrolled',window.scrollY>8);}
+  onScroll();window.addEventListener('scroll',onScroll,{passive:true});
+
+  // Reiter: gleitende Markierung
+  var tb=document.querySelector('.tabs'),btns=[].slice.call(tb.querySelectorAll('button')),ind=document.createElement('span');
+  ind.className='ind';tb.insertBefore(ind,tb.firstChild);tb.classList.add('has-ind');
+  [].forEach.call(document.querySelectorAll('.pane'),function(p){[].forEach.call(p.querySelectorAll('li'),function(li,i){li.style.setProperty('--n',i);});});
+  function place(){var b=tb.querySelector('[aria-selected="true"]');if(!b)return;ind.style.width=b.offsetWidth+'px';ind.style.height=b.offsetHeight+'px';ind.style.transform='translate('+b.offsetLeft+'px,'+b.offsetTop+'px)';}
+  var cur=tb.querySelector('[aria-selected="true"]');
+  function moved(){requestAnimationFrame(function(){var b=tb.querySelector('[aria-selected="true"]');place();if(b===cur)return;cur=b;var p=document.getElementById(b.dataset.pane);p.classList.remove('sw');void p.offsetWidth;p.classList.add('sw');});}
+  place();requestAnimationFrame(function(){requestAnimationFrame(function(){tb.classList.add('go');});});
+  btns.forEach(function(b){b.addEventListener('click',moved);b.addEventListener('focus',moved);});
+  window.addEventListener('resize',place);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(place);
+
+  // Menü: aktueller Abschnitt
+  if('IntersectionObserver' in window){
+    var links={};[].forEach.call(document.querySelectorAll('.top nav a[href^="#"]'),function(a){links[a.getAttribute('href').slice(1)]=a;});
+    var spy=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;for(var k in links)links[k].classList.toggle('cur',k===e.target.id);});},{rootMargin:'-45% 0px -50% 0px'});
+    Object.keys(links).forEach(function(id){var s=document.getElementById(id);if(s)spy.observe(s);});
+  }
+  if(!ok)return;
+  R.classList.add('anim');
+
+  // Überschrift Wort für Wort
+  var h=document.querySelector('.hero h1');
+  h.innerHTML=h.textContent.trim().split(/\s+/).map(function(w,i){return '<span class="w" style="--n:'+i+'">'+w+'</span>';}).join(' ');
+
+  // Einblenden beim Scrollen, Geschwister nacheinander
+  var sel='.label,.pad>h2,.pad>p,.head,.cards>*,.feat>*,.vs .row h2,.vs li,.vsline,.tabs,.pane:not([hidden]),.price,.join>*,.how li,.dl>*,.faq>*,.note-wrap,.stats>div,.end h2,.end p,.end .acts';
+  var els=[].slice.call(document.querySelectorAll(sel)).filter(function(e){return !e.closest('.hero');});
+  var vh=window.innerHeight;
+  var io=new IntersectionObserver(function(es){
+    var n=0;es.forEach(function(e){
+      if(!e.isIntersecting&&e.boundingClientRect.top>0)return;
+      var el=e.target;io.unobserve(el);
+      el.style.setProperty('--d',(e.isIntersecting?Math.min(n++,7)*70:0)+'ms');
+      el.classList.add('in');
+      var b=el.querySelector('b[data-n]');if(b)count(b);
+      setTimeout(function(){el.classList.remove('rv');el.style.removeProperty('--d');},1500);
+    });
+  },{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+  els.forEach(function(e){e.classList.add('rv');io.observe(e);});
+
+  // Kennzahlen zählen hoch
+  [].forEach.call(document.querySelectorAll('.stats b'),function(b){var m=/^(\d+)(.*)$/.exec(b.textContent);if(m&&+m[1]>=10){b.dataset.n=m[1];b.dataset.s=m[2];b.textContent='0'+m[2];}});
+  function count(b){var n=+b.dataset.n,s=b.dataset.s,t0=0;function step(t){if(!t0)t0=t;var p=Math.min((t-t0)/1100,1);b.textContent=Math.round(n*(1-Math.pow(1-p,3)))+s;if(p<1)requestAnimationFrame(step);}requestAnimationFrame(step);}
+
+  // Linien nur bewegen, solange sie zu sehen sind
+  var wv=document.querySelector('.wv');
+  new IntersectionObserver(function(es){wv.classList.toggle('off',!es[0].isIntersecting);}).observe(wv);
 })();
 </script>
 </body>

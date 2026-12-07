@@ -1,0 +1,13 @@
+Herkunft der Bilder auf der Landingpage
+
+Alle Bilder sind Bildschirmaufnahmen des Betriebsportals selbst (kein Fremdmaterial, keine erzeugten Bilder),
+aufgenommen mit Beispieldaten: Betrieb "Berger Gartenbau", Personen Jonas Berger, Arben Krasniqi, Lena Vogt,
+Projekte und Beträge erfunden. Keine echten Kunden- oder Mitarbeiterdaten.
+
+uebersicht.png      Übersicht im Büro, 1280x800, doppelte Auflösung
+projekt.png         Projekt-Seite (oberer Teil mit Fakten und Kennzahlen)
+handy-start.png     Startseite eines Baustellen-Kontos am Handy, eingestempelt
+handy-zeit.png      Zeiterfassung am Handy (Kopf und Stempelkarte)
+handy-bericht.png   Tagesbericht am Handy, Schritt 1 "Wer war da?"
+neuigkeiten.png     Liste "Neuigkeiten" im Büro
+diagramm.png        Diagramm Einnahmen und Ausgaben (Summen und Balken)
