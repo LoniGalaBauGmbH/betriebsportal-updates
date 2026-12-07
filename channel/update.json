@@ -1,9 +1,9 @@
 {
-  "version": "1.40.2",
-  "file": "betriebsportal-1.40.2.pkg",
-  "sha256": "6e293ee19ec61847ff0b11dbcfb703068285a341ac52ed082691285abbe067af",
-  "sig": "MvOjRI3QfcehEqJHuR7eWA+E3xhSN7UC69IFHOjDoqg22BC6gxIkGbdo40tnRRoZtBAiuuSgbXJX40WodQYbDw==",
-  "date": "2026-12-07T09:53:45.151Z",
+  "version": "1.41.0",
+  "file": "betriebsportal-1.41.0.pkg",
+  "sha256": "06f3b95b530ddd0787318b3521b33cf4e6c11bf0762384fc1e8c035be14923f8",
+  "sig": "6aMNAntDrhp01pyBnrTimTrlpCIiAKeaGYm5T/V4zdBTtOgkFW0sHz2339xoEBA+tBfXTI2xsOyxojRiO0C4Bg==",
+  "date": "2026-12-07T12:52:20.829Z",
   "shell": {
     "version": "1.10.2",
     "url": "https://github.com/LoniGalaBauGmbH/betriebsportal-updates/releases/download/v1.10.2/Betriebsportal-Setup-1.10.2.exe",

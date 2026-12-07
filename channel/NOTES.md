@@ -1,1 +1,1 @@
-Einstellungen: geoCapture und Spracheingabe klar als optionale Zusätze gekennzeichnet
+Sicherung: Jede Sicherung wird jetzt geprüft, bevor alte Stände entfernt werden. Zweites Sicherungsziel (z. B. Cloud-Ordner). Einen Stand per Klick einlesen – in den Einstellungen oder auf einem neuen Computer beim ersten Start. Sicherungen verschiedener Betriebe können sich nicht mehr vermischen.
