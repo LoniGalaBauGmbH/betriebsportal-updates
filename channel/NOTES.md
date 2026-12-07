@@ -1,1 +1,1 @@
-Handy: Kacheln der Baustellen-Startseite wieder in voller Breite, Kennzahlen laufen nicht mehr über
+Neuigkeiten (Glocke), Einrichtungs-Liste, Schalter, Diagramm Einnahmen und Ausgaben, Kennzahlen im Projekt, Filter und Mehrfachauswahl bei Rechnungen
