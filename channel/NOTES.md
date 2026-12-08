@@ -1,1 +1,1 @@
-Neu: Wetter auf der Übersicht. Aktuelles Wetter, Niederschlag, Wind und die nächsten fünf Tage, mit Hinweis bei Frost, Regen, Schnee, Sturm oder Gewitter. Den Ort legt der Administrator fest (Übersicht oder Einstellungen → Wetter); ohne Ort wird nichts abgefragt.
+Stabilere Updates: Die Tests der Update-Funktion laufen jetzt vor jeder Veröffentlichung. Vorbereitung für die Rücknahme fehlerhafter Updates.
