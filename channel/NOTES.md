@@ -1,1 +1,1 @@
-Sicherung: Jede Sicherung wird jetzt geprüft, bevor alte Stände entfernt werden. Zweites Sicherungsziel (z. B. Cloud-Ordner). Einen Stand per Klick einlesen – in den Einstellungen oder auf einem neuen Computer beim ersten Start. Sicherungen verschiedener Betriebe können sich nicht mehr vermischen.
+Neu: Wetter auf der Übersicht. Aktuelles Wetter, Niederschlag, Wind und die nächsten fünf Tage, mit Hinweis bei Frost, Regen, Schnee, Sturm oder Gewitter. Den Ort legt der Administrator fest (Übersicht oder Einstellungen → Wetter); ohne Ort wird nichts abgefragt.
