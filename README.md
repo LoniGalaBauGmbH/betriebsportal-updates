@@ -7,4 +7,7 @@ neueste Veröffentlichung ab und installiert ausschließlich Pakete mit gültige
 - **Releases** – alle veröffentlichten Versionen. Der Windows-Installer (`Betriebsportal-Setup-<Version>.exe`) wird der
   jeweiligen Veröffentlichung von Hand hinzugefügt (er ist für eine Git-Ablage zu groß).
 
+Das Mac-Programm aktualisiert sich ab Version 1.44 selbst (`Betriebsportal-Mac-Programm-<Version>.tgz`, signiert); vor jeder
+Veröffentlichung prüft die Automatik das auf einem echten Mac.
+
 Quellcode und Signaturschlüssel liegen nicht hier.

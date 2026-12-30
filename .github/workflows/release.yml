@@ -1,7 +1,7 @@
 # Veröffentlicht ein Update – aber erst, nachdem es auf einem echten Windows-PC und einem echten Mac geprüft wurde.
 #
 #   windows  installiert, startet und aktualisiert das Programm auf echtem Windows (.github/pruefung-windows.ps1)
-#   mac      baut die Mac-App, signiert sie und startet sie zur Probe
+#   mac      baut die Mac-App, signiert sie, startet sie zur Probe und lässt ein älteres Programm sich selbst aktualisieren
 #   release  läuft NUR, wenn beide Prüfungen bestanden sind, und erstellt die Veröffentlichung
 #
 # Alle installierten Betriebsportale fragen die jeweils neueste Veröffentlichung ab.
@@ -87,42 +87,21 @@ jobs:
           tar -xzf "$ROOT/channel/mac/desktop-app.tgz" -C app
           [ "$(jq -er .version app/package.json)" = "$V" ] || { echo "Programmpaket passt nicht zur Version"; exit 1; }
 
-          # Programmsymbol
-          mkdir icon.iconset
-          for s in 16 32 128 256 512; do
-            sips -z $s $s app/icon.png --out icon.iconset/icon_${s}x${s}.png >/dev/null
-            sips -z $((s*2)) $((s*2)) app/icon.png --out icon.iconset/icon_${s}x${s}@2x.png >/dev/null
-          done
-          iconutil -c icns icon.iconset -o icon.icns
-
           curl -sSfL -o SHASUMS256.txt "https://github.com/electron/electron/releases/download/v$EV/SHASUMS256.txt"
-          PB=/usr/libexec/PlistBuddy
-          setp() { $PB -c "Set :$1 $2" "$3" 2>/dev/null || $PB -c "Add :$1 string $2" "$3"; }
           for ARCH in arm64 x64; do
             [ "$ARCH" = arm64 ] && NAME=AppleChip || NAME=Intel
             Z="electron-v$EV-darwin-$ARCH.zip"
             curl -sSfL -o "$Z" "https://github.com/electron/electron/releases/download/v$EV/$Z"
             EXPECT=$(grep " \*\{0,1\}$Z\$" SHASUMS256.txt | cut -d' ' -f1)
             [ -n "$EXPECT" ] && [ "$(shasum -a 256 "$Z" | cut -d' ' -f1)" = "$EXPECT" ] || { echo "Prüfsumme von $Z stimmt nicht"; exit 1; }
-            rm -rf "out-$ARCH" && mkdir "out-$ARCH" && ditto -x -k "$Z" "out-$ARCH"
-            APP="out-$ARCH/Betriebsportal.app"
-            mv "out-$ARCH/Electron.app" "$APP"
-            rm -f "$APP/Contents/Resources/default_app.asar"
-            cp -R app "$APP/Contents/Resources/app"
-            cp icon.icns "$APP/Contents/Resources/betriebsportal.icns"
-            mv "$APP/Contents/MacOS/Electron" "$APP/Contents/MacOS/Betriebsportal"
-            P="$APP/Contents/Info.plist"
-            setp CFBundleExecutable Betriebsportal "$P"; setp CFBundleName Betriebsportal "$P"; setp CFBundleDisplayName Betriebsportal "$P"
-            setp CFBundleIdentifier de.betriebsportal.app "$P"; setp CFBundleIconFile betriebsportal.icns "$P"
-            setp CFBundleShortVersionString "$V" "$P"; setp CFBundleVersion "$V" "$P"
-            setp NSLocalNetworkUsageDescription "Das Betriebsportal sucht den Hauptrechner im Netzwerk und verbindet sich mit ihm." "$P"
-            # Einladungs-Links (betriebsportal://…) öffnen das Programm
-            /usr/libexec/PlistBuddy -c "Add :CFBundleURLTypes array" -c "Add :CFBundleURLTypes:0 dict" -c "Add :CFBundleURLTypes:0:CFBundleURLName string de.betriebsportal.app" -c "Add :CFBundleURLTypes:0:CFBundleURLSchemes array" -c "Add :CFBundleURLTypes:0:CFBundleURLSchemes:0 string betriebsportal" "$P" || true
-            # Signatur ohne Apple-Entwicklerkonto (ad hoc): nötig, damit die App auf Apple-Chips überhaupt startet
-            codesign --force --deep --sign - "$APP"
-            codesign --verify --deep --strict "$APP"
+            APP="out-$ARCH/Betriebsportal.app"; mkdir -p "out-$ARCH"
+            # Zusammensetzen und signieren: dasselbe Skript benutzt das Programm beim Selbst-Update auf dem Mac des Kunden
+            bash app/mac-bauen.sh "$Z" app "$APP"
             ditto -c -k --keepParent "$APP" "$RUNNER_TEMP/mac-out/Betriebsportal-Mac-$NAME-$V.zip"
           done
+          # Programmpaket für das Selbst-Update installierter Mac-Programme (Prüfsumme steht signiert in update.json)
+          [ "$(shasum -a 256 "$ROOT/channel/mac/desktop-app.tgz" | cut -d' ' -f1)" = "$(jq -er .shell.mac.sha256 "$ROOT/channel/update.json")" ] || { echo "Programmpaket passt nicht zur signierten Prüfsumme"; exit 1; }
+          cp "$ROOT/channel/mac/desktop-app.tgz" "$RUNNER_TEMP/mac-out/Betriebsportal-Mac-Programm-$V.tgz"
 
           # Probelauf auf diesem Mac: App als Hauptrechner starten, Portal und Nachrichten-Fenster prüfen
           # (Das Programm legt sein Protokoll im echten Benutzerordner ab – HOME deshalb nicht umbiegen.)
@@ -147,9 +126,12 @@ jobs:
           tail -30 run.log || true
           [ "$FAIL" = 0 ] || { echo "PROBELAUF NICHT BESTANDEN"; exit 1; }
           echo "PROBELAUF BESTANDEN"
+          # Selbst-Update: Ein älteres Programm muss sich auf diese Version aktualisieren – der Weg, den die Kunden gehen
+          CI=true bash "$ROOT/channel/mac/pruefen.sh" "$ROOT/channel/mac" "$ROOT/channel/update.json" "$ROOT/channel/$(jq -er .file "$ROOT/channel/update.json")"
+          cp "$RUNNER_TEMP/mac-selbst-update.png" "$RUNNER_TEMP/work/" 2>/dev/null || true
           # Wurde die Version schon ohne Mac-App veröffentlicht (Mac kam zu spät dran)? Dann die geprüfte App jetzt nachreichen.
           if [ ! -f "$ROOT/channel/NUR-PRUEFEN" ] && [ "$(gh release view "v$V" --repo "$GITHUB_REPOSITORY" --json isDraft -q .isDraft 2>/dev/null)" = "false" ]; then
-            gh release upload "v$V" "$RUNNER_TEMP"/mac-out/*.zip --clobber --repo "$GITHUB_REPOSITORY" && echo "Mac-App nachgereicht an v$V"
+            gh release upload "v$V" "$RUNNER_TEMP"/mac-out/*.zip "$RUNNER_TEMP"/mac-out/*.tgz --clobber --repo "$GITHUB_REPOSITORY" && echo "Mac-App nachgereicht an v$V"
           fi
       - name: Bildschirmfoto und Protokoll ablegen
         if: always()
@@ -158,7 +140,7 @@ jobs:
         run: |
           cd "$RUNNER_TEMP/work" 2>/dev/null || exit 0
           gh release view pruefung --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create pruefung --repo "$GITHUB_REPOSITORY" --prerelease --title 'Prüfprotokolle (keine Programmversion)' --notes 'Bildschirmfotos und Protokolle der automatischen Prüfungen. Keine Datei für Kunden.' || true
-          for f in mac-probelauf.png mac-programm.log; do [ -f "$f" ] && gh release upload pruefung "$f" --clobber --repo "$GITHUB_REPOSITORY" || true; done
+          for f in mac-probelauf.png mac-selbst-update.png mac-programm.log; do [ -f "$f" ] && gh release upload pruefung "$f" --clobber --repo "$GITHUB_REPOSITORY" || true; done
       - name: Geprüfte Mac-App für die Veröffentlichung bereithalten
         uses: actions/upload-artifact@v4
         with:
@@ -196,6 +178,7 @@ jobs:
           # Prüfsumme des Pakets muss zur Beschreibung passen (Schutz vor halben Uploads)
           [ "$(sha256sum "channel/$F" | cut -d' ' -f1)" = "$(jq -er .sha256 channel/update.json)" ] || { echo "Prüfsumme stimmt nicht"; exit 1; }
           FILES=()
+          for t in mac-out/*.tgz; do [ -f "$t" ] && FILES+=("$t"); done                # Mac: Programmpaket für das Selbst-Update
           # Windows-Installer: liegt in Teilen unter channel/installer/ (einzeln zu groß für Git), wird hier zusammengesetzt
           # und gegen die signierte Prüfsumme geprüft.
           if compgen -G "channel/installer/*.part*" >/dev/null; then
